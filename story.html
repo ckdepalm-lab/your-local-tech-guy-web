@@ -260,6 +260,6 @@ function toggleTheme(){ const d=document.documentElement.classList.toggle('dark'
 const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target);}});},{threshold:.07}); document.querySelectorAll('.sr').forEach(el=>io.observe(el));
 document.querySelectorAll('.wr').forEach(el=>{ el.innerHTML=el.innerHTML.split(/(\s+)/).map(w=>w.trim()?`<span class="word"><span>${w}</span></span>`:w).join(''); }); const wrIO=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.querySelectorAll('.word span').forEach((s,i)=>setTimeout(()=>s.style.transform='translateY(0)',i*55));wrIO.unobserve(el.target);}});},{threshold:.2}); document.querySelectorAll('.wr').forEach(el=>wrIO.observe(el));
 </script>
-<script src="http://100.122.141.30:3001/api/traffic/tracker.js?id=290b1a73-a3f8-4952-986f-5ab893bde0e6"></script>
+<script src="https://api.yourlocaltechguyaua.com/api/traffic/tracker.js?id=290b1a73-a3f8-4952-986f-5ab893bde0e6"></script>
 </body>
 </html>
