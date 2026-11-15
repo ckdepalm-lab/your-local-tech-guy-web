@@ -326,6 +326,9 @@
     .bk-sum-value { font-size: .875rem; font-weight: 400; }
     .bk-sum-price { font-size: .95rem; font-weight: 800; color: var(--accent); margin-top: .1rem; }
     .bk-confirm-note { font-size: .76rem; color: var(--fg-dim); margin-bottom: 1.25rem; font-weight: 300; line-height: 1.6; }
+    .bk-send-err { font-size: .85rem; line-height: 1.55; color: #b3261e; background: rgba(179,38,30,.06); border: 1px solid rgba(179,38,30,.3); border-radius: 10px; padding: .75rem 1rem; margin: 0 0 1.25rem; }
+    html.dark .bk-send-err { color: #ff8a80; background: rgba(255,138,128,.08); border-color: rgba(255,138,128,.35); }
+    .bk-send-err a { color: inherit; font-weight: 700; text-decoration: underline; }
     .bk-success { text-align: center; padding: 3rem 1rem; display: none; }
     .bk-success.active { display: block; animation: fadeIn .4s ease; }
     .bk-success-icon { width: 64px; height: 64px; border-radius: 50%; background: rgba(126,212,68,.1); border: 1px solid rgba(126,212,68,.3); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--accent); animation: ring-pulse 3s ease-in-out infinite; }
@@ -665,6 +668,7 @@
           <div class="bk-sum-row"><div class="bk-sum-label">Issue</div><div class="bk-sum-value" id="bk-sum-issue">—</div></div>
         </div>
         <p class="bk-confirm-note">We'll confirm your slot by phone or email within a few hours. Payment is due at drop-off.</p>
+        <p class="bk-send-err" id="bk-send-err" role="alert" hidden></p>
         <div class="bk-nav">
           <button class="bk-btn bk-btn-ghost" onclick="bkGoStep(3)">&#8592; Back</button>
           <button class="bk-btn bk-btn-primary" id="bk-submit-btn" onclick="bkSubmit()">Confirm Booking</button>
@@ -948,11 +952,28 @@
     btn.disabled=true; btn.textContent='Sending…';
     const ref='LTGAUA-'+Math.random().toString(36).substr(2,6).toUpperCase();
     const payload={ref,fname:document.getElementById('bk-fname').value.trim(),lname:document.getElementById('bk-lname').value.trim(),email:document.getElementById('bk-email').value.trim(),phone:document.getElementById('bk-phone').value.trim(),service:BK.service,price:BK.price,date:BK.date,time:BK.time,device:[document.getElementById('bk-type').value,document.getElementById('bk-brand').value].filter(Boolean).join(' — ')||'Not specified',issue:document.getElementById('bk-issue').value.trim()||'Not specified'};
-    try{ fetch(DASHBOARD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(()=>{}); }catch(e){}
-    document.getElementById('bk-ref').textContent=ref;
-    document.querySelectorAll('.bk-panel').forEach(p=>p.classList.remove('active'));
-    document.getElementById('bk-success').classList.add('active');
-    document.getElementById('booking').scrollIntoView({behavior:'smooth',block:'start'});
+    const err=document.getElementById('bk-send-err'); err.hidden=true;
+    const fail=(msg,retry=true)=>{
+      err.innerHTML=msg+(retry?' Please try again, or call':' Please call')+' us at <a href="tel:+2975639903">(297) 563-9903</a>.';
+      err.hidden=false; btn.disabled=false; btn.textContent='Try Again';
+    };
+    // Only show "Booking Requested" once the booking has actually arrived.
+    const ctl=new AbortController(); const timer=setTimeout(()=>ctl.abort(),15000);
+    fetch(DASHBOARD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctl.signal})
+      .then(r=>r.json().catch(()=>({})).then(d=>({status:r.status,d})))
+      .then(({status,d})=>{
+        clearTimeout(timer);
+        if(!d.ok){
+          if(status===429) return fail('We have received a lot of bookings from you today.',false);
+          if(status===400) return fail('Something in the booking looks wrong (please check the date and your name).');
+          return fail('Your booking did not go through.');
+        }
+        document.getElementById('bk-ref').textContent=d.ref||ref;
+        document.querySelectorAll('.bk-panel').forEach(p=>p.classList.remove('active'));
+        document.getElementById('bk-success').classList.add('active');
+        document.getElementById('booking').scrollIntoView({behavior:'smooth',block:'start'});
+      })
+      .catch(()=>{ clearTimeout(timer); fail("We couldn't reach our booking system."); });
   }
 
   function bkReset(){
@@ -960,6 +981,8 @@
     ['bk-fname','bk-lname','bk-phone','bk-email','bk-brand','bk-issue'].forEach(id=>document.getElementById(id).value='');
     document.getElementById('bk-type').value='';
     document.querySelectorAll('.bk-svc-card').forEach(c=>c.classList.remove('selected'));
+    const btn=document.getElementById('bk-submit-btn'); btn.disabled=false; btn.textContent='Confirm Booking';
+    document.getElementById('bk-send-err').hidden=true;
     bkGoStep(1);
   }
 </script>
