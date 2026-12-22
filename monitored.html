@@ -45,7 +45,7 @@
     $('state').className = good ? 'good' : '';
     [['Last checked', day(site.checkedAt)],
      ['Website online', site.online ? 'Yes' : 'No'],
-     ['HTTPS certificate', site.certExpires ? 'Valid until ' + day(site.certExpires) : 'Problem found'],
+     ['HTTPS certificate', site.certExpires && new Date(site.certExpires) > new Date() ? 'Valid' : 'Problem found'],
      ['Visitors sent to HTTPS', site.redirects ? 'Yes' : 'No']].forEach(([k, v]) => {
       const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
       dt.textContent = k; dd.textContent = v; row.append(dt, dd); $('facts').append(row);
