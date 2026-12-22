@@ -3,965 +3,191 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Legal & Compliance — Your Local Tech Guy</title>
-  <meta name="description" content="Privacy Policy, Terms of Service, SLA, and Handoff Certificates for Your Local Tech Guy — Oranjestad, Aruba." />
+  <title>Legal | Your Local Tech Guy</title>
+  <meta name="description" content="Terms, privacy policy and service level agreement of Your Local Tech Guy." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://yourlocaltechguyaua.com/legal.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --accent: #7ed444;
-      --accent-light: #1f4d28;
-      --fg-rgb: 10 28 18;
-      --fg: rgb(var(--fg-rgb) / .92);
-      --fg-muted: rgb(var(--fg-rgb) / .58);
-      --fg-dim: rgb(var(--fg-rgb) / .32);
-      --glass: rgba(255,255,255,.88);
-      --glass-border: rgb(var(--fg-rgb) / .10);
-      --glass-top: rgba(255,255,255,.92);
-      --glass-shadow: rgb(var(--fg-rgb) / .10);
+      --fg: rgba(255,255,255,0.95);
+      --fg-muted: rgba(255,255,255,0.55);
+      --fg-dim: rgba(255,255,255,0.22);
+      --glass: rgba(255,255,255,0.07);
+      --glass-border: rgba(255,255,255,0.16);
+      --glass-top: rgba(255,255,255,0.28);
+      --glass-shadow: rgba(0,0,0,0.35);
       --r: 22px;
       --font: 'Inter', system-ui, sans-serif;
       --font-d: 'Space Grotesk', system-ui, sans-serif;
-      --bg-top: #ffffff;
-      --bg-bottom: #ffffff;
-      --bg-overlay-c: rgba(0,0,0,0);
-      --particle-1: 31 77 40;
-      --particle-2: 45 80 22;
-      --particle-3: 10 28 18;
+      --bg-brightness: 0.60; --bg-sat: 2.2;
+      --ov-a: 0.50; --ov-b: 0.56; --ov-c: 0.68;
     }
     html.dark {
-      --accent-light: var(--accent);
-      --particle-1: 126 212 68;
-      --particle-2: 68 180 212;
-      --particle-3: 160 220 80;
-      --fg-rgb: 255 255 255;
-      --fg: rgb(var(--fg-rgb) / .95);
-      --fg-muted: rgb(var(--fg-rgb) / .45);
-      --fg-dim: rgb(var(--fg-rgb) / .16);
-      --glass: rgba(6,6,6,.62);
-      --glass-border: rgb(var(--fg-rgb) / .09);
-      --glass-top: rgb(var(--fg-rgb) / .13);
-      --glass-shadow: rgba(0,0,0,.70);
-      --bg-top: #020910;
-      --bg-bottom: #020910;
-      --bg-overlay-c: rgba(2,6,14,.22);
+      --glass: rgba(6,6,6,0.62);
+      --glass-border: rgba(255,255,255,0.09);
+      --glass-top: rgba(255,255,255,0.13);
+      --glass-shadow: rgba(0,0,0,0.70);
+      --fg-muted: rgba(255,255,255,0.45);
+      --fg-dim: rgba(255,255,255,0.16);
+      --bg-brightness: 0.28; --bg-sat: 1.1;
+      --ov-a: 0.76; --ov-b: 0.80; --ov-c: 0.88;
     }
-    html { scroll-behavior: smooth; background: var(--bg-bottom); transition: background .6s; overflow-x: clip; }
-    body { font-family: var(--font); -webkit-font-smoothing: antialiased; color: var(--fg); overflow-x: clip; min-height: 100vh; background: transparent; transition: color .6s; }
+    html { scroll-behavior: smooth; background: #020910; }
+    body { font-family: var(--font); -webkit-font-smoothing: antialiased; color: var(--fg); overflow-x: clip; min-height: 100vh; background: transparent; }
     a { text-decoration: none; color: inherit; }
 
-    /* ── BACKGROUND ── */
-    .bg-wrap { position: fixed; inset: 0; z-index: -2; background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 35%, var(--bg-bottom) 100%); transition: background .6s; }
-    .bg-overlay { position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 0%, var(--bg-overlay-c) 100%); transition: background .6s; }
-    .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: clip; }
-    .p { position: absolute; font-family: 'JetBrains Mono','Courier New',monospace; pointer-events: none; animation: pfloat linear infinite; -webkit-user-select: none; user-select: none; line-height: 1; }
-    @keyframes pfloat { 0%{transform:translateY(110vh);opacity:0} 8%{opacity:1} 92%{opacity:.8} 100%{transform:translateY(-10vh) translateX(25px);opacity:0} }
+    .bg-wrap { position: fixed; inset: 0; z-index: -2; background: #020910; }
+    .bg-overlay { position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 0%, rgba(2,6,14,0.22) 100%); }
 
-    /* ── GLASS ── */
-    .glass { background: var(--glass); -webkit-backdrop-filter: blur(36px) saturate(200%) brightness(1.06); backdrop-filter: blur(36px) saturate(200%) brightness(1.06); border-radius: var(--r); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-top), inset 0 -1px 0 rgba(0,0,0,.12), 0 20px 80px var(--glass-shadow), 0 1px 0 rgb(var(--fg-rgb) / .04); transition: background .5s, border-color .5s, box-shadow .5s; }
-    .glass-flat { background: var(--glass); -webkit-backdrop-filter: blur(36px) saturate(200%); backdrop-filter: blur(36px) saturate(200%); border-top: 1px solid var(--glass-border); border-bottom: 1px solid rgb(var(--fg-rgb) / .06); transition: background .5s, border-color .5s; }
+    .glass { background: var(--glass); -webkit-backdrop-filter: blur(36px) saturate(200%) brightness(1.00); backdrop-filter: blur(36px) saturate(200%) brightness(1.00); border-radius: var(--r); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-top), inset 0 -1px 0 rgba(0,0,0,.12), 0 20px 80px var(--glass-shadow), 0 1px 0 rgba(255,255,255,.04); }
+    .glass-flat { background: var(--glass); -webkit-backdrop-filter: blur(36px) saturate(200%); backdrop-filter: blur(36px) saturate(200%); border-top: 1px solid var(--glass-border); border-bottom: 1px solid rgba(255,255,255,.06); }
 
-    /* ── NAV ── */
-    nav { position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 200; width: min(1020px, calc(100% - 3rem)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .55rem 1rem; background: rgb(var(--fg-rgb) / .08); -webkit-backdrop-filter: blur(36px) saturate(180%); backdrop-filter: blur(36px) saturate(180%); border-radius: 50px; border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-top), 0 8px 32px rgba(0,0,0,.25); transition: background .5s, border-color .5s; }
+    nav { position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 200; width: min(1020px, calc(100% - 3rem)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .55rem 1rem; background: rgba(255,255,255,.08); -webkit-backdrop-filter: blur(36px) saturate(180%); backdrop-filter: blur(36px) saturate(180%); border-radius: 50px; border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-top), 0 8px 32px rgba(0,0,0,.25); }
     .nlogo img { height: 40px; width: auto; border-radius: 8px; display: block; }
     .nl { display: flex; flex-wrap: nowrap; overflow: hidden; }
     .nl a { font-size: .73rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-muted); padding: .45rem .75rem; border-radius: 30px; transition: background .2s, color .2s; white-space: nowrap; }
-    .nl a:hover, .nl a.active { background: rgb(var(--fg-rgb) / .1); color: var(--fg); }
+    .nl a:hover { background: rgba(255,255,255,.1); color: var(--fg); }
     .nav-right { display: flex; align-items: center; gap: .6rem; flex-shrink: 0; }
     .ncta { font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; padding: .5rem 1.2rem; background: var(--accent); color: #080808; border-radius: 30px; transition: filter .2s, transform .15s; white-space: nowrap; }
     .ncta:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .theme-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--glass-border); background: rgb(var(--fg-rgb) / .08); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--fg-muted); transition: background .2s, color .2s; flex-shrink: 0; }
-    .theme-btn:hover { background: rgb(var(--fg-rgb) / .16); color: var(--fg); }
+    .theme-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--glass-border); background: rgba(255,255,255,.08); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--fg-muted); transition: background .2s, color .2s; flex-shrink: 0; }
+    .theme-btn:hover { background: rgba(255,255,255,.16); color: var(--fg); }
     .theme-btn svg { width: 15px; height: 15px; }
     .icon-sun { display: block; } .icon-moon { display: none; }
     html.dark .icon-sun { display: none; } html.dark .icon-moon { display: block; }
-    .nav-hamburger { display: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--glass-border); background: rgb(var(--fg-rgb) / .08); cursor: pointer; align-items: center; justify-content: center; color: var(--fg-muted); transition: background .2s, color .2s; flex-shrink: 0; }
-    .nav-hamburger:hover { background: rgb(var(--fg-rgb) / .16); color: var(--fg); }
-    .nav-hamburger svg { width: 15px; height: 15px; }
-    .nav-mobile-drawer { display: none; position: fixed; top: 5rem; left: 50%; transform: translateX(-50%); width: min(400px, calc(100% - 3rem)); z-index: 199; border-radius: var(--r); overflow: hidden; }
-    .nav-mobile-drawer.open { display: block; }
-    .nav-mobile-drawer a { display: block; padding: .9rem 1.5rem; font-size: .85rem; font-weight: 500; color: var(--fg-muted); border-bottom: 1px solid var(--glass-border); transition: color .2s, background .2s; }
-    .nav-mobile-drawer a:last-child { border-bottom: none; }
-    .nav-mobile-drawer a:hover, .nav-mobile-drawer a.active { color: var(--fg); background: rgb(var(--fg-rgb) / .05); }
-    @media(max-width:700px){ .nl { display: none; } .nav-hamburger { display: flex; } }
+    @media(max-width:780px){ .nl { display: none; } }
 
-    /* ── REVEAL ── */
-    .sr { opacity: 0; transform: translateY(30px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .sr { opacity: 0; transform: translateY(40px) scale(.97); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
     .sr.v { opacity: 1; transform: none; }
-    .d1{transition-delay:.08s} .d2{transition-delay:.16s} .d3{transition-delay:.24s} .d4{transition-delay:.32s} .d5{transition-delay:.40s}
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
 
-    /* ── HERO ── */
-    .hero { position: relative; z-index: 1; padding: 9rem 2rem 4rem; max-width: 900px; margin: 0 auto; }
-    .hero-label { font-size: .62rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-light); margin-bottom: 1.25rem; display: flex; align-items: center; gap: .75rem; }
+    .hero { position: relative; z-index: 1; min-height: 44vh; display: flex; align-items: flex-end; justify-content: center; padding: 9rem 2rem 3rem; text-align: center; }
+    .hero-panel { max-width: 720px; padding: 3rem 3.5rem; }
+    @media(max-width:580px){ .hero-panel { padding: 2rem 1.75rem; } }
+    .hero-back { display: inline-flex; align-items: center; gap: .4rem; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-dim); margin-bottom: 1.5rem; transition: color .2s; }
+    .hero-back:hover { color: var(--fg-muted); }
+    .hero-back svg { width: 13px; height: 13px; }
+    .hero-label { font-size: .62rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; gap: .75rem; }
     .hero-label::before, .hero-label::after { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); opacity: .5; }
-    .hero h1 { font-family: var(--font-d); font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; margin-bottom: 1rem; }
-    .hero h1 em { font-style: normal; color: var(--accent-light); }
-    .hero p { font-size: .95rem; font-weight: 300; line-height: 1.85; color: var(--fg-muted); max-width: 520px; }
+    .hero h1 { font-family: var(--font-d); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; margin-bottom: .75rem; }
+    .hero-sub { font-size: .9rem; font-weight: 300; color: var(--fg-muted); line-height: 1.8; }
+    .hero-meta { font-size: .74rem; color: var(--fg-dim); margin-top: .75rem; }
 
-    /* ── DOC GRID ── */
-    .doc-grid { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 0 2rem 8rem; display: grid; gap: 16px; }
+    .content { position: relative; z-index: 1; padding: 2rem 2rem 6rem; }
+    .w { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
 
-    /* ── DOC CARD ── */
-    .doc-card { background: var(--glass); -webkit-backdrop-filter: blur(36px) saturate(200%) brightness(1.04); backdrop-filter: blur(36px) saturate(200%) brightness(1.04); border-radius: var(--r); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-top), 0 8px 32px var(--glass-shadow); overflow: hidden; transition: border-color .25s; }
-    .doc-card:hover { border-color: rgba(126,212,68,0.35); }
-    .doc-card.open { border-color: rgba(126,212,68,0.3); }
+    .section { padding: 2.25rem 2.5rem; }
+    @media(max-width:560px){ .section { padding: 1.75rem 1.5rem; } }
+    .sec-label { font-size: .58rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: .6rem; }
+    .sec-label::before { content: ''; width: 18px; height: 1px; background: var(--accent); opacity: .5; }
+    .section h2 { font-family: var(--font-d); font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: 1.1rem; }
+    .section p { font-size: .875rem; color: var(--fg-muted); line-height: 1.8; font-weight: 300; margin-bottom: .85rem; }
+    .section p:last-child { margin-bottom: 0; }
+    .section ul { padding-left: 1.25rem; display: flex; flex-direction: column; gap: .4rem; margin-bottom: .85rem; }
+    .section ul li { font-size: .875rem; color: var(--fg-muted); line-height: 1.7; font-weight: 300; }
+    .section ul li strong { color: var(--fg); font-weight: 600; }
+    .section a { color: var(--accent); transition: opacity .2s; }
+    .section a:hover { opacity: .75; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: .75rem; }
+    @media(max-width:560px){ .two-col { grid-template-columns: 1fr; } }
+    .mini-card { background: rgba(255,255,255,.04); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1rem 1.25rem; }
+    .mini-card-label { font-size: .6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+    .mini-card ul { padding-left: 1rem; margin: 0; }
+    .mini-card ul li { font-size: .8rem; color: var(--fg-muted); line-height: 1.65; font-weight: 300; }
+    .highlight { background: rgba(126,212,68,.05); border: 1px solid rgba(126,212,68,.15); border-radius: 12px; padding: 1rem 1.25rem; margin-top: .5rem; font-size: .84rem; color: var(--fg-muted); font-weight: 300; line-height: 1.75; }
+    .highlight strong { color: var(--accent); font-weight: 600; }
+    .warn { background: rgba(220,80,80,.05); border: 1px solid rgba(220,80,80,.18); border-radius: 12px; padding: 1rem 1.25rem; margin-top: .5rem; font-size: .84rem; color: rgba(255,255,255,.5); font-weight: 300; line-height: 1.75; }
 
-    .doc-header { display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; cursor: pointer; gap: 16px; -webkit-user-select: none; user-select: none; }
-    .doc-header:hover .doc-title { color: var(--accent); }
-
-    .doc-header-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
-
-    .doc-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(126,212,68,0.1); border: 1px solid rgba(126,212,68,0.25); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .doc-icon svg { width: 18px; height: 18px; color: var(--accent); }
-
-    .doc-meta { min-width: 0; }
-    .doc-title { font-size: .92rem; font-weight: 600; color: var(--fg); transition: color .2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .doc-subtitle { font-size: .75rem; color: var(--fg-muted); margin-top: 2px; }
-
-    .doc-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-
-    .btn-view { display: flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 600; color: var(--accent); background: rgba(126,212,68,0.1); border: 1px solid rgba(126,212,68,0.28); border-radius: 100px; padding: 6px 14px; transition: background .2s, color .2s; white-space: nowrap; }
-    .btn-view:hover { background: var(--accent); color: #080808; }
-    .btn-view svg { width: 12px; height: 12px; }
-
-    .chevron { width: 18px; height: 18px; color: var(--fg-dim); transition: transform .3s, color .2s; flex-shrink: 0; }
-    .doc-card.open .chevron { transform: rotate(180deg); color: var(--accent); }
-
-    /* ── DOC BODY ── */
-    .doc-body { max-height: 0; overflow: hidden; transition: max-height .45s cubic-bezier(.4,0,.2,1); border-top: 1px solid transparent; }
-    .doc-card.open .doc-body { max-height: 9000px; border-top-color: var(--glass-border); }
-
-    .doc-content { padding: 28px 26px 32px; font-size: .87rem; line-height: 1.8; color: var(--fg-muted); }
-
-    /* ── CONTENT STYLES ── */
-    .doc-content h2 { font-family: var(--font-d); font-size: 1.1rem; font-weight: 600; color: var(--fg); margin: 28px 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--glass-border); }
-    .doc-content h2:first-child { margin-top: 0; }
-    .doc-content h3 { font-size: .7rem; font-weight: 700; color: var(--accent-light); margin: 18px 0 6px; letter-spacing: .12em; text-transform: uppercase; }
-    .doc-content p { margin-bottom: 10px; }
-    .doc-content ul { list-style: none; padding: 0; margin-bottom: 12px; }
-    .doc-content ul li { padding: 4px 0 4px 18px; position: relative; }
-    .doc-content ul li::before { content: ''; position: absolute; left: 4px; top: 12px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: .6; }
-
-    .section-num { display: inline-block; font-size: .65rem; font-weight: 700; letter-spacing: .1em; color: var(--accent-light); background: rgba(126,212,68,0.1); border-radius: 4px; padding: 2px 8px; margin-bottom: 4px; text-transform: uppercase; }
-
-    .note { background: rgba(126,212,68,0.06); border-left: 3px solid rgba(126,212,68,0.5); border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 14px 0; font-size: .83rem; color: var(--fg-muted); font-style: italic; }
-
-    .doc-content table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .82rem; }
-    .doc-content table th { background: rgba(126,212,68,0.08); color: var(--accent-light); font-weight: 600; text-align: left; padding: 9px 12px; border: 1px solid var(--glass-border); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
-    .doc-content table td { padding: 9px 12px; border: 1px solid var(--glass-border); color: var(--fg-muted); vertical-align: top; }
-    .doc-content table tr:nth-child(even) td { background: rgb(var(--fg-rgb) / .02); }
-
-    .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
-    .sig-block { background: rgb(var(--fg-rgb) / .04); border: 1px solid var(--glass-border); border-radius: 12px; padding: 18px; }
-    .sig-block .sig-label { font-size: .7rem; font-weight: 700; color: var(--accent-light); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 16px; }
-    .sig-line { border-bottom: 1px solid var(--glass-border); margin-bottom: 6px; height: 30px; }
-    .sig-line-label { font-size: .7rem; color: var(--fg-dim); margin-bottom: 14px; }
-
-    /* ── FOOTER ── */
     footer { position: relative; z-index: 1; padding: 2.5rem 2rem; }
-    .ft-in { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .ft-in { max-width: 760px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
     .ft-brand { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-muted); }
-    .ft-left { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
-    .ft-badge { display: flex; align-items: center; gap: .65rem; }
-    .ft-badge img { width: 42px; height: 42px; border-radius: 8px; flex-shrink: 0; }
-    .ft-badge-text { display: flex; flex-direction: column; gap: 1px; }
-    .ft-badge-text strong { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-muted); transition: color .2s; }
-    .ft-badge-text span { font-size: .65rem; color: var(--fg-dim); }
-    .ft-badge:hover .ft-badge-text strong { color: var(--accent-light); }
-    html.dark .ft-badge:hover .ft-badge-text strong { color: var(--accent); }
-    .ft-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .ft-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
     .ft-links a { font-size: .74rem; color: var(--fg-dim); transition: color .2s; }
     .ft-links a:hover { color: var(--fg); }
-
-    @media(max-width:640px) {
-      .hero { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .doc-grid { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .doc-header { padding: 18px 18px; }
-      .doc-content { padding: 20px 18px 24px; }
-      .btn-view span { display: none; }
-      .sig-grid { grid-template-columns: 1fr; }
-      .ft-links { gap: 1.25rem; }
-    }
   </style>
 </head>
 <body>
 
 <div class="bg-wrap" id="bg"></div>
 <div class="bg-overlay"></div>
-<div class="particles" id="particles"></div>
 
-<!-- NAV -->
 <nav>
   <a href="/" class="nlogo"><img src="logo.png" alt="Your Local Tech Guy" /></a>
   <div class="nl">
-    <a href="/">Computer Repair</a>
-    <a href="/digital.html">Web &amp; Automation</a>
+    <a href="/">Home</a>
+    <a href="/hosting.html">Hosting</a>
+    <a href="/software.html">Software</a>
     <a href="/#contact">Contact</a>
-    <a href="/story.html">Our Story</a>
-    <a href="/legal.html" class="active">Legal</a>
+    <a href="/legal.html">Legal</a>
   </div>
   <div class="nav-right">
     <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle dark mode">
       <svg class="icon-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       <svg class="icon-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
     </button>
-    <a href="/#booking" class="ncta">Book a Service</a>
-    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
-      <svg id="iconMenu" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      <svg id="iconClose" style="display:none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-    </button>
   </div>
 </nav>
-<div class="nav-mobile-drawer glass" id="navMobile">
-  <a href="/" class="nav-mobile-link">Computer Repair</a>
-  <a href="/digital.html" class="nav-mobile-link">Web &amp; Automation</a>
-  <a href="/#contact" class="nav-mobile-link">Contact</a>
-  <a href="/story.html" class="nav-mobile-link">Our Story</a>
-  <a href="/legal.html" class="nav-mobile-link active">Legal</a>
+
+<section class="hero">
+  <div class="hero-panel glass sr">
+    <a href="/" class="hero-back">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      Back to home
+    </a>
+    <div class="hero-label">Legal</div>
+    <h1>Legal</h1>
+    <p class="hero-sub">The documents that govern how we work.</p>
+    <p class="hero-meta">Your Local Tech Guy &middot; Last updated December 2026</p>
+  </div>
+</section>
+
+<div class="content">
+  <div class="w">
+    <div class="section glass sr d1">
+      <div class="sec-label">01 — Terms</div>
+      <h2>Terms of Service</h2>
+      <p>What we do, payment, cancellation and past repair warranties.</p><p><a href="/terms-of-service.html">Read the Terms of Service</a></p>
+    </div>
+    <div class="section glass sr d2">
+      <div class="sec-label">02 — Privacy</div>
+      <h2>Privacy Policy</h2>
+      <p>What we collect and your rights.</p><p><a href="/privacy-policy.html">Read the Privacy Policy</a></p>
+    </div>
+    <div class="section glass sr d1">
+      <div class="sec-label">03 — Service levels</div>
+      <h2>Service Level Agreement</h2>
+      <p>What we look after for hosting clients and when we reply.</p><p><a href="/sla.html">Read the SLA</a></p>
+    </div>
+  </div>
 </div>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-label sr">Legal &amp; Compliance</div>
-  <h1 class="sr d1">Our <em>commitments</em> to you,<br>in writing.</h1>
-  <p class="sr d2">Every document that governs how we work, what we promise, and how we protect both parties. Read them here or open the full version.</p>
-</div>
-
-<!-- DOCUMENTS -->
-<div class="doc-grid">
-
-  <!-- 1. PRIVACY POLICY -->
-  <div class="doc-card sr d1" id="card-privacy">
-    <div class="doc-header" onclick="toggle('card-privacy')">
-      <div class="doc-header-left">
-        <div class="doc-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div class="doc-meta">
-          <div class="doc-title">Privacy Policy</div>
-          <div class="doc-subtitle">How we collect, store, and protect your data</div>
-        </div>
-      </div>
-      <div class="doc-actions">
-        <a class="btn-view" href="/privacy-policy.html" target="_blank" onclick="event.stopPropagation()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          <span>View full</span>
-        </a>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-      </div>
-    </div>
-    <div class="doc-body">
-      <div class="doc-content">
-        <div class="section-num">01 — Who we are</div>
-        <h2>About Us</h2>
-        <p>Your Local Tech Guy is a tech services business based in Oranjestad, Aruba. Contact: (297) 563-9903 · localtechguy.aua@gmail.com</p>
-
-        <div class="section-num">02 — What we collect</div>
-        <h2>Data We Collect & Why</h2>
-        <p>We collect only what is needed to book and complete a service:</p>
-        <ul>
-          <li>Name, phone number, email address — to confirm and communicate about your appointment</li>
-          <li>Service type, device type, and issue description — to prepare for the repair</li>
-          <li>Appointment date and time — to schedule the service</li>
-        </ul>
-        <p>We do not collect payment card numbers, passwords, client business data, or your customers' data.</p>
-
-        <div class="section-num">03 — How we use it</div>
-        <h2>Purpose of Processing</h2>
-        <p>Your data is used exclusively to confirm appointments, communicate about your repair, and send invoices. We do not use it for marketing, profiling, or any other purpose. We will never sell or share it.</p>
-
-        <div class="section-num">04 — Retention</div>
-        <h2>How Long We Keep It</h2>
-        <p>Booking and contact details are kept for the duration of the service and for up to 12 months afterward for invoice and warranty purposes. You may request deletion at any time — we will action it within 14 days.</p>
-
-        <div class="section-num">05 — System access</div>
-        <h2>Setup & Troubleshooting Access</h2>
-        <p>For web and automation clients, we may temporarily access your accounts or platforms during active work. This access is temporary, purpose-limited, and non-retentive — we do not keep copies of your business data after the session ends.</p>
-
-        <div class="section-num">06 — Third parties</div>
-        <h2>Infrastructure & Hosting</h2>
-        <ul>
-          <li>GitHub Pages — hosts this website</li>
-          <li>Cloudflare — handles data in transit to our booking system</li>
-          <li>Google Fonts — serves website fonts</li>
-          <li>Trustpilot — powers the review widget</li>
-        </ul>
-        <p>We do not use analytics platforms or place our own tracking cookies on this website.</p>
-
-        <div class="section-num">07 — Your rights</div>
-        <h2>Your Data Rights</h2>
-        <ul>
-          <li>Access — request a copy of your personal data</li>
-          <li>Correction — ask us to correct inaccurate information</li>
-          <li>Deletion — request that we delete your personal data</li>
-          <li>Withdrawal of consent — stop processing (may affect service delivery)</li>
-        </ul>
-        <p>Email localtechguy.aua@gmail.com to exercise any of these rights. We respond within 14 days.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. TERMS OF SERVICE -->
-  <div class="doc-card sr d2" id="card-tos">
-    <div class="doc-header" onclick="toggle('card-tos')">
-      <div class="doc-header-left">
-        <div class="doc-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        </div>
-        <div class="doc-meta">
-          <div class="doc-title">Terms of Service</div>
-          <div class="doc-subtitle">Web design, automation &amp; managed services</div>
-        </div>
-      </div>
-      <div class="doc-actions">
-        <a class="btn-view" href="/terms-of-service.html" target="_blank" onclick="event.stopPropagation()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          <span>View full</span>
-        </a>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-      </div>
-    </div>
-    <div class="doc-body">
-      <div class="doc-content">
-        <div class="section-num">01 — Our business</div>
-        <h2>Who We Are</h2>
-        <p>Your Local Tech Guy is a tech services business based in Oranjestad, Aruba. We provide custom web design, automation setup, and ongoing managed website services to businesses and individuals in Aruba and the Dutch Caribbean.</p>
-
-        <div class="section-num">02 — Scope</div>
-        <h2>What We Provide</h2>
-        <h3>Website Design & Development</h3>
-        <p>Custom websites built from scratch — no templates, no builders. Includes front-end code, responsive design, SEO structure, and deployment.</p>
-        <h3>Automation Setup & Configuration</h3>
-        <p>We design, build, and configure automation systems connecting your existing tools. Built to your specification, tested thoroughly, and handed over fully operational. We do not store, manage, or retain your business or customer data.</p>
-        <h3>Managed Website Maintenance</h3>
-        <p>For retainer clients — ongoing monitoring, security management, and maintenance. Full scope defined in the SLA.</p>
-
-        <div class="section-num">03 — Pricing</div>
-        <h2>How Pricing Works</h2>
-        <p>All projects are custom scoped and custom priced. No fixed tiers — pricing is determined by complexity and timeline, agreed in writing before work begins. Payment plans including monthly and quarterly billing are available. Accepted methods: cash and direct bank transfer only.</p>
-
-        <div class="section-num">04 — Handoff</div>
-        <h2>Project Delivery & Handoff</h2>
-        <p>Every project ends with a formal handoff including a walkthrough, transfer of all credentials and assets, and a signed Project Completion &amp; Handoff Certificate.</p>
-        <div class="note">Once the certificate is signed, the project is formally concluded. Any further work is a new engagement billed accordingly — unless you are on an active maintenance retainer.</div>
-
-        <div class="section-num">05 — Retainer</div>
-        <h2>Maintenance Retainer</h2>
-        <p>Retainer clients are onboarded from the start of the project. Either party may cancel with 30 days written notice.</p>
-
-        <div class="section-num">06 — Data</div>
-        <h2>How We Handle Your Data</h2>
-        <p>We operate in alignment with GDPR principles. Temporary system access during setup is limited in duration, purpose, and scope — no copies are retained. You are the data controller. If our access is ever connected to a breach, we notify you within 24 hours.</p>
-
-        <div class="section-num">07 — IP</div>
-        <h2>Intellectual Property</h2>
-        <p>Upon full payment, all custom code, designs, and assets become your property. Third-party libraries remain subject to their own terms.</p>
-
-        <div class="section-num">08 — Liability</div>
-        <h2>Limitation of Liability</h2>
-        <p>Our total liability is limited to the total amount paid in the three months preceding the claim. We are not liable for lost revenue, data loss, third-party outages, or issues caused by your own changes post-handoff.</p>
-
-        <div class="section-num">09 — Law</div>
-        <h2>Governing Law</h2>
-        <p>These terms are governed by the laws of Aruba. Disputes are referred to the competent courts of Aruba.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. SLA -->
-  <div class="doc-card sr d3" id="card-sla">
-    <div class="doc-header" onclick="toggle('card-sla')">
-      <div class="doc-header-left">
-        <div class="doc-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <div class="doc-meta">
-          <div class="doc-title">Service Level Agreement</div>
-          <div class="doc-subtitle">Monitoring, response times &amp; incident protocol — retainer clients</div>
-        </div>
-      </div>
-      <div class="doc-actions">
-        <a class="btn-view" href="/sla.html" target="_blank" onclick="event.stopPropagation()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          <span>View full</span>
-        </a>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-      </div>
-    </div>
-    <div class="doc-body">
-      <div class="doc-content">
-        <div class="section-num">01 — Monitoring</div>
-        <h2>What We Monitor</h2>
-        <ul>
-          <li><strong style="color:var(--fg)">Website Uptime</strong> — automated checks 24/7, tracking response time, uptime %, and open incidents</li>
-          <li><strong style="color:var(--fg)">SSL Certificate</strong> — validity and expiry monitoring, renewal actioned before expiry</li>
-          <li><strong style="color:var(--fg)">Security Scans</strong> — monthly automated scans for malware, suspicious scripts, and known attack signatures</li>
-          <li><strong style="color:var(--fg)">Performance</strong> — monthly Core Web Vitals review, regressions flagged and investigated</li>
-          <li><strong style="color:var(--fg)">Automation Health</strong> — we monitor operational health and patch as needed</li>
-        </ul>
-
-        <div class="section-num">02 — Response times</div>
-        <h2>When You Can Expect to Hear From Us</h2>
-        <p>Business hours: Monday – Friday, 9:00 AM – 5:00 PM AST. Response time = initial acknowledgement and triage, not full resolution.</p>
-        <table>
-          <thead>
-            <tr><th>Priority</th><th>Response</th><th>Definition</th><th>Hours</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>CRITICAL</td><td>4 hours</td><td>Site completely down or returning errors</td><td>7 days/week</td></tr>
-            <tr><td>CRITICAL</td><td>4 hours</td><td>Active malware or confirmed breach</td><td>7 days/week</td></tr>
-            <tr><td>HIGH</td><td>24 hours</td><td>Key functionality broken (booking, forms, checkout)</td><td>Business hours</td></tr>
-            <tr><td>STANDARD</td><td>48 hours</td><td>Minor bugs, content updates, general questions</td><td>Business hours</td></tr>
-          </tbody>
-        </table>
-        <div class="note">For CRITICAL issues outside business hours — call (297) 563-9903 directly. Do not wait for email.</div>
-
-        <div class="section-num">03 — Incident protocol</div>
-        <h2>How We Handle Outages</h2>
-        <h3>Step 1 — Within 2 hours</h3>
-        <p>Internal diagnosis. We determine whether the issue originated from our systems or an external source.</p>
-        <h3>Step 2 — Within 4 to 6 hours</h3>
-        <p>All affected clients are contacted directly by phone or email with a status update.</p>
-        <h3>Step 3 — If unresolved after 6 hours</h3>
-        <p>A formal incident acknowledgement statement is issued confirming we are aware and actively working.</p>
-        <h3>Step 4 — Resolution</h3>
-        <p>Updates continue until full resolution is confirmed. A final notification is sent when the issue is closed.</p>
-
-        <div class="section-num">04 — Exclusions</div>
-        <h2>Outside the Retainer</h2>
-        <ul>
-          <li>Your hosting provider going down (GitHub Pages, Netlify, Vercel, etc.)</li>
-          <li>Domain registrar issues or DNS propagation problems</li>
-          <li>Third-party service failures for services we did not set up or manage</li>
-          <li>Issues caused by changes you or another party made to managed systems</li>
-          <li>Force majeure events</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. HANDOFF — STANDARD -->
-  <div class="doc-card sr d4" id="card-ho-nr">
-    <div class="doc-header" onclick="toggle('card-ho-nr')">
-      <div class="doc-header-left">
-        <div class="doc-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <div class="doc-meta">
-          <div class="doc-title">Handoff Certificate — Standard</div>
-          <div class="doc-subtitle">Project completion without ongoing retainer</div>
-        </div>
-      </div>
-      <div class="doc-actions">
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-      </div>
-    </div>
-    <div class="doc-body">
-      <div class="doc-content">
-        <p>This certificate is signed at the completion of every project where the client does not have an ongoing maintenance retainer. It formally records what was built, confirms acceptance, and establishes the transfer of operational responsibility.</p>
-
-        <h2>What It Covers</h2>
-        <ul>
-          <li>Project reference, client details, and handoff date</li>
-          <li>Full list of deliverables with status confirmation</li>
-          <li>Credentials and assets transferred at handoff</li>
-          <li>Post-handoff terms — client assumes full operational responsibility</li>
-          <li>Confirmation that a retainer was offered and declined</li>
-          <li>Signature blocks for both parties</li>
-        </ul>
-
-        <div class="note">Once this certificate is signed, Your Local Tech Guy's obligations under the project are fulfilled. Any future support is a new engagement billed at current rates.</div>
-
-        <h2>Signature Block</h2>
-        <div class="sig-grid">
-          <div class="sig-block">
-            <div class="sig-label">Your Local Tech Guy</div>
-            <div class="sig-line"></div><div class="sig-line-label">Signature</div>
-            <div class="sig-line"></div><div class="sig-line-label">Full Name</div>
-            <div class="sig-line"></div><div class="sig-line-label">Date</div>
-          </div>
-          <div class="sig-block">
-            <div class="sig-label">Client</div>
-            <div class="sig-line"></div><div class="sig-line-label">Signature</div>
-            <div class="sig-line"></div><div class="sig-line-label">Full Name</div>
-            <div class="sig-line"></div><div class="sig-line-label">Date</div>
-          </div>
-        </div>
-        <p style="margin-top:14px;font-size:.78rem;color:var(--fg-dim)">The full printable version is available as a Word document from your project manager.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. HANDOFF — RETAINER -->
-  <div class="doc-card sr d5" id="card-ho-r">
-    <div class="doc-header" onclick="toggle('card-ho-r')">
-      <div class="doc-header-left">
-        <div class="doc-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        </div>
-        <div class="doc-meta">
-          <div class="doc-title">Handoff Certificate — Retainer</div>
-          <div class="doc-subtitle">Project completion with active managed services retainer</div>
-        </div>
-      </div>
-      <div class="doc-actions">
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-      </div>
-    </div>
-    <div class="doc-body">
-      <div class="doc-content">
-        <p>This certificate is used when the client has an active maintenance retainer. It records project completion and confirms the transition into ongoing managed services.</p>
-
-        <h2>What It Covers</h2>
-        <ul>
-          <li>Project reference, client details, handoff date, and retainer start date</li>
-          <li>Billing cycle confirmation (monthly or quarterly)</li>
-          <li>Full list of deliverables with status confirmation</li>
-          <li>Retainer scope confirmation — what is actively covered</li>
-          <li>Credentials and assets transferred at handoff</li>
-          <li>Post-handoff terms — client owns the systems, we continue to manage them</li>
-          <li>Signature blocks for both parties</li>
-        </ul>
-
-        <div class="note">Unlike a standard handoff, retainer clients do not enter a "goodbye" moment. The certificate marks project completion and the formal beginning of the managed services relationship. The SLA governs all ongoing obligations.</div>
-
-        <h2>Signature Block</h2>
-        <div class="sig-grid">
-          <div class="sig-block">
-            <div class="sig-label">Your Local Tech Guy</div>
-            <div class="sig-line"></div><div class="sig-line-label">Signature</div>
-            <div class="sig-line"></div><div class="sig-line-label">Full Name</div>
-            <div class="sig-line"></div><div class="sig-line-label">Date</div>
-          </div>
-          <div class="sig-block">
-            <div class="sig-label">Client</div>
-            <div class="sig-line"></div><div class="sig-line-label">Signature</div>
-            <div class="sig-line"></div><div class="sig-line-label">Full Name</div>
-            <div class="sig-line"></div><div class="sig-line-label">Date</div>
-          </div>
-        </div>
-        <p style="margin-top:14px;font-size:.78rem;color:var(--fg-dim)">The full printable version is available as a Word document from your project manager.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 6. EDUCATIONAL PRICING POLICY -->
-  <div class="doc-card sr d5" id="card-edu">
-    <div class="doc-header" onclick="toggle('card-edu')">
-      <div class="doc-header-left">
-        <div class="doc-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>
-        </div>
-        <div class="doc-meta">
-          <div class="doc-title">Educational Institution Pricing Policy</div>
-          <div class="doc-subtitle">Reduced-rate plans for schools &amp; educational institutions in Aruba</div>
-        </div>
-      </div>
-      <div class="doc-actions">
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-      </div>
-    </div>
-    <div class="doc-body">
-      <div class="doc-content">
-        <p style="margin-bottom:14px;font-size:.78rem;color:var(--fg-dim)">Effective Date: June 2026 &middot; Document Version 1.0</p>
-
-        <div class="section-num">01 — Purpose &amp; scope</div>
-        <h2>Purpose &amp; Scope</h2>
-        <p>Your Local Tech Guy ("YLTG") is committed to supporting educational institutions in Aruba by providing professional web design, development, and managed technology services at reduced rates. This policy governs how educational pricing is applied, assessed, and formalized.</p>
-        <p>This policy applies to:</p>
-        <ul>
-          <li>Schools and educational institutions registered and operating in Aruba</li>
-          <li>Public and private institutions at all levels (SPO, MAVO, HAVO, VWO, University, and equivalent)</li>
-          <li>Both full project implementations and website-only engagements</li>
-          <li>Ongoing managed maintenance retainer agreements</li>
-        </ul>
-
-        <div class="section-num">02 — Standard pricing</div>
-        <h2>Standard Educational Pricing</h2>
-        <p>All qualifying educational institutions are entitled to the following pricing structure, subject to the terms outlined in this document.</p>
-        <table>
-          <thead><tr><th>Service</th><th>Standard Rate</th><th>School Rate</th><th>Saving</th></tr></thead>
-          <tbody>
-            <tr><td>Full Maintenance Package (all services included)</td><td>ƒ 1,369 /mo</td><td>ƒ 900 /mo</td><td>ƒ 469 /mo</td></tr>
-            <tr><td>Website / Project Implementation</td><td>Standard pricing</td><td>Min. 10% reduction</td><td>Assessed per school</td></tr>
-            <tr><td>Minimum Retainer Period</td><td>Flexible</td><td>24 months</td><td>—</td></tr>
-          </tbody>
-        </table>
-        <p>The school maintenance rate of ƒ 900/mo is a fixed flat rate inclusive of all services included in the standard ƒ 1,369/mo maintenance package. No services are removed or downgraded — schools receive the same level of care, responsiveness, and deliverables as any standard business client.</p>
-
-        <div class="section-num">03 — Enhanced discounts</div>
-        <h2>Enhanced Discount Authorization</h2>
-        <p>In addition to the standard educational rate, YLTG reserves the right to authorize a discount exceeding the standard reduction on a case-by-case basis. This applies to both the maintenance package and any project or website implementation fees.</p>
-        <h3>Authorization</h3>
-        <p>Any discount beyond the standard educational rate must be personally reviewed and approved by Caleb de Palm, Owner &amp; Operator of Your Local Tech Guy. No other staff member, contractor, or representative of YLTG is authorized to approve or commit to a discount beyond the standard educational rate without written authorization from the above.</p>
-        <h3>Assessment Criteria</h3>
-        <p>When evaluating whether an enhanced discount is appropriate, YLTG will assess the institution across the following criteria:</p>
-        <table>
-          <thead><tr><th>Factor / Condition</th><th>Category</th><th>Typical Outcome</th></tr></thead>
-          <tbody>
-            <tr><td>Public school</td><td>Type of Institution</td><td>Higher reduction likely</td></tr>
-            <tr><td>Private school</td><td>Type of Institution</td><td>Standard 10% baseline</td></tr>
-            <tr><td>SPO (Special Education)</td><td>School Type</td><td>Higher reduction likely</td></tr>
-            <tr><td>MAVO / HAVO</td><td>School Type</td><td>Standard assessment</td></tr>
-            <tr><td>VWO / University</td><td>School Type</td><td>Standard assessment</td></tr>
-            <tr><td>Under 300 students</td><td>Enrollment Size</td><td>Higher reduction likely</td></tr>
-            <tr><td>300 – 800 students</td><td>Enrollment Size</td><td>Standard assessment</td></tr>
-            <tr><td>Over 800 students</td><td>Enrollment Size</td><td>Standard 10% baseline</td></tr>
-            <tr><td>Documented limited budget</td><td>Financial Situation</td><td>Higher reduction likely</td></tr>
-          </tbody>
-        </table>
-        <div class="note">These factors are considered holistically — no single factor guarantees a higher discount, and YLTG retains full discretion in determining the final rate. Any financial documentation provided voluntarily by an institution is handled confidentially and never shared with third parties.</div>
-
-        <div class="section-num">04 — Retainer term</div>
-        <h2>Minimum Retainer Period</h2>
-        <p>All educational institution engagements — whether a full project implementation, website-only build, or maintenance-only agreement — are subject to a minimum retainer period of 24 months (2 years). This minimum reflects the reduced pricing extended to educational institutions and ensures continuity of service for the institution.</p>
-        <p>Early termination prior to the 24-month period may result in a retroactive adjustment to standard pricing for services already rendered, at YLTG's discretion.</p>
-
-        <div class="section-num">05 — What's included</div>
-        <h2>What Is Included</h2>
-        <p>The educational maintenance package at ƒ 900/mo includes, without limitation, all of the following — at the same standard as the full-rate business package:</p>
-        <ul>
-          <li>Uptime &amp; workflow monitoring — 24/7 automated checks, human-reviewed daily</li>
-          <li>Meta token renewals (Facebook &amp; Instagram)</li>
-          <li>24-hour response on major issues; 4-hour response on critical or site-down events</li>
-          <li>Server &amp; platform patching — hosting and Vercel kept current</li>
-          <li>Monthly performance report — uptime, traffic summary, post success rate</li>
-          <li>API change management — Meta API updates are never billed as extras</li>
-        </ul>
-        <p>YLTG will not reduce, limit, or deprioritize services rendered to educational clients on account of the reduced rate.</p>
-
-        <div class="section-num">06 — Modifications</div>
-        <h2>Policy Modifications</h2>
-        <p>YLTG reserves the right to modify this pricing policy at any time. Changes do not affect agreements already signed and in force. Institutions will be notified in writing no less than 60 days before any change takes effect on new or renewing agreements.</p>
-
-        <div class="section-num">07 — Signatures</div>
-        <h2>Agreement &amp; Signatures</h2>
-        <p>By signing below, both parties acknowledge that they have read, understood, and agree to the terms set out in this Educational Institution Pricing Policy, and confirm the pricing and retainer terms applicable to their engagement with Your Local Tech Guy.</p>
-        <div class="sig-grid">
-          <div class="sig-block">
-            <div class="sig-label">Your Local Tech Guy</div>
-            <div class="sig-line"></div><div class="sig-line-label">Signature</div>
-            <div class="sig-line"></div><div class="sig-line-label">Full Name</div>
-            <div class="sig-line"></div><div class="sig-line-label">Date</div>
-          </div>
-          <div class="sig-block">
-            <div class="sig-label">Educational Institution</div>
-            <div class="sig-line"></div><div class="sig-line-label">Signature</div>
-            <div class="sig-line"></div><div class="sig-line-label">Full Name &amp; Title</div>
-            <div class="sig-line"></div><div class="sig-line-label">Date</div>
-          </div>
-        </div>
-        <p style="margin-top:14px;font-size:.78rem;color:var(--fg-dim)">The full printable version is available as a Word document from your project manager.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="doc-card sr d5" id="card-honeypot-msa">
-    <div class="doc-header" onclick="toggle('card-honeypot-msa')">
-      <div class="doc-header-left">
-        <div class="doc-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <div class="doc-meta">
-          <div class="doc-title">Honeypot &amp; Threat Intelligence Services</div>
-          <div class="doc-subtitle">Managed Services Agreement &mdash; Addendum A</div>
-        </div>
-      </div>
-      <div class="doc-actions">
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-      </div>
-    </div>
-    <div class="doc-body">
-      <div class="doc-content">
-        <p style="margin-bottom:14px;font-size:.78rem;color:var(--fg-dim)">Version 1.0 &middot; Effective June 2026</p>
-        <p>This Addendum forms part of and is subject to the Managed Services Agreement between Your Local Tech Guy ("YLTG") and the Client. In the event of conflict, this Addendum prevails with respect to the services described herein. This document should be read together with Addendum B (Data Processing Agreement &mdash; Honeypot &amp; Threat Intelligence Data).</p>
-
-        <div class="section-num">01 &mdash; Definitions</div>
-        <h2>Definitions</h2>
-        <ul>
-          <li><strong>Honeypot</strong> &mdash; a passive security mechanism, comprising hidden form fields, concealed hyperlinks, or trap endpoints, deployed on the Client's web infrastructure to detect and log automated or malicious access attempts.</li>
-          <li><strong>Threat Data</strong> &mdash; any data collected by a Honeypot, including IP addresses, timestamps, HTTP request headers, user agent strings, submitted form values, and derived geographic metadata.</li>
-          <li><strong>Threat Intelligence Network</strong> &mdash; the centralized system operated by YLTG that aggregates Threat Data from all participating client sites to maintain shared security lists, including IP blocklists and email blacklists.</li>
-          <li><strong>Malicious Actor</strong> &mdash; any automated script, bot, crawler, vulnerability scanner, or human threat actor whose activity is captured by a Honeypot.</li>
-          <li><strong>VerifyIQ</strong> &mdash; the email verification API product operated by YLTG, whose blacklist and threat intelligence feeds may be enriched by Threat Data collected under this Addendum.</li>
-        </ul>
-
-        <div class="section-num">02 &mdash; Scope of services</div>
-        <h2>Scope of Services</h2>
-        <h3>Honeypot Deployment</h3>
-        <p>Subject to the Client's written authorization, YLTG is authorized to deploy, configure, and maintain Honeypot mechanisms on Client web infrastructure under YLTG's management, including:</p>
-        <ul>
-          <li>Hidden form fields on Client web forms that detect automated form submission by bots</li>
-          <li>Concealed trap endpoints disguised as common admin and configuration paths that log unauthorized access attempts</li>
-          <li>Hidden hyperlinks in page markup that are invisible to human users but accessible to automated crawlers</li>
-        </ul>
-        <h3>Threat Data Collection</h3>
-        <p>YLTG will collect and process Threat Data generated by Honeypot activity on Client infrastructure. The Client acknowledges that:</p>
-        <ul>
-          <li>Threat Data is generated solely by Malicious Actors and automated systems, not by legitimate human visitors to the Client's site</li>
-          <li>YLTG will log Threat Data in a centralized system for the purposes described in Section 03</li>
-          <li>The Client will receive a monthly Threat Intelligence Report summarizing Honeypot activity on their infrastructure</li>
-        </ul>
-        <h3>What YLTG Will Not Do</h3>
-        <ul>
-          <li>Actively probe, attack, or retaliate against any IP address or system identified through Honeypot activity</li>
-          <li>Use Honeypot mechanisms to collect data from legitimate human users of the Client's website</li>
-          <li>Redirect legitimate users to Honeypot endpoints</li>
-          <li>Share individually identifiable Threat Data with third parties outside the Threat Intelligence Network without Client consent</li>
-        </ul>
-
-        <div class="section-num">03 &mdash; Threat intelligence network</div>
-        <h2>Threat Intelligence Network</h2>
-        <h3>Network Participation</h3>
-        <p>By executing this Addendum, the Client consents to YLTG incorporating anonymized and aggregated Threat Data collected from Client infrastructure into the Threat Intelligence Network. IP addresses, domains, and email addresses identified as malicious on the Client's site may be added to shared blocklists and blacklists &mdash; including VerifyIQ's email blacklist &mdash; to protect all participating clients. Threat Data is contributed on an anonymized basis; the Client's identity as the source of a specific data point is never disclosed to other network participants.</p>
-        <h3>Mutual Benefit</h3>
-        <p>Participation provides a mutual benefit: Threat Data collected on other participating client sites similarly enriches the protection applied to the Client's own infrastructure. The more sites participating in the Network, the more comprehensive the threat intelligence available to all participants.</p>
-        <h3>Opt-Out</h3>
-        <p>The Client may opt out of contributing Threat Data to the shared Threat Intelligence Network at any time by written notice to YLTG. Opting out does not affect Honeypot deployment or the monthly Threat Intelligence Report. Threat Data already incorporated into the Network prior to opt-out cannot be retroactively removed.</p>
-
-        <div class="section-num">04 &mdash; Data handling &amp; privacy</div>
-        <h2>Data Handling &amp; Privacy</h2>
-        <p>The parties acknowledge that IP addresses may constitute personal data under applicable privacy legislation, including the Personal Data Protection Ordinance of Aruba (Landsverordening bescherming persoonsgegevens) and, where applicable, the GDPR. YLTG will handle all Threat Data in accordance with its Data Processing Agreement (Addendum B), which forms part of this agreement.</p>
-        <p>Threat Data is retained for a maximum of 24 months from the date of collection, after which it is permanently deleted &mdash; except where retention is required by law, or where the data has been incorporated into anonymized aggregate threat intelligence lists, in which case the individual record may be removed while the list entry persists.</p>
-        <p>The Client is responsible for ensuring their website's Privacy Policy discloses the use of security monitoring mechanisms, including passive Honeypot tools, in accordance with applicable law. YLTG will provide standard disclosure language on request. Maintaining an accurate Privacy Policy remains the Client's sole responsibility.</p>
-
-        <div class="section-num">05 &mdash; Authorization &amp; liability</div>
-        <h2>Authorization &amp; Liability</h2>
-        <p>By executing this Addendum, the Client provides explicit written authorization to YLTG to deploy Honeypot mechanisms across all domains, subdomains, and web properties listed in the parent Managed Services Agreement.</p>
-        <p>YLTG's liability in connection with the services provided under this Addendum is limited to the total fees paid by the Client in the three (3) months preceding the event giving rise to the claim. YLTG is not liable for any indirect, consequential, or incidental damages arising from the operation of Honeypot mechanisms or the use of Threat Data.</p>
-        <div class="note">YLTG does not warrant that all Threat Data collected represents confirmed malicious activity, nor that Honeypot mechanisms will capture all malicious activity. These services are provided on a best-efforts basis as part of a layered security strategy.</div>
-
-        <div class="section-num">06 &mdash; Term &amp; termination</div>
-        <h2>Term &amp; Termination</h2>
-        <p>This Addendum takes effect on the date of signing and remains in force for the duration of the parent Managed Services Agreement. Either party may terminate this Addendum with 30 days written notice without terminating the parent agreement. On termination, YLTG will cease Honeypot operations on Client infrastructure within 14 days and provide a final Threat Intelligence Report.</p>
-
-        <div class="section-num">07 &mdash; Signatures</div>
-        <h2>Agreement &amp; Signatures</h2>
-        <p>By signing below, both parties confirm they have read, understood, and agree to the terms of this Addendum.</p>
-        <div class="sig-grid">
-          <div class="sig-block">
-            <div class="sig-label">Your Local Tech Guy</div>
-            <div class="sig-line"></div><div class="sig-line-label">Signature</div>
-            <div class="sig-line"></div><div class="sig-line-label">Full Name</div>
-            <div class="sig-line"></div><div class="sig-line-label">Date</div>
-          </div>
-          <div class="sig-block">
-            <div class="sig-label">Client</div>
-            <div class="sig-line"></div><div class="sig-line-label">Signature</div>
-            <div class="sig-line"></div><div class="sig-line-label">Full Name &amp; Title</div>
-            <div class="sig-line"></div><div class="sig-line-label">Date</div>
-          </div>
-        </div>
-        <p style="margin-top:14px;font-size:.78rem;color:var(--fg-dim)">The full printable version is available as a Word document from your project manager.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="doc-card sr d5" id="card-honeypot-dpa">
-    <div class="doc-header" onclick="toggle('card-honeypot-dpa')">
-      <div class="doc-header-left">
-        <div class="doc-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
-        </div>
-        <div class="doc-meta">
-          <div class="doc-title">Data Processing Agreement &mdash; Honeypot &amp; Threat Intelligence Data</div>
-          <div class="doc-subtitle">Addendum B to the Managed Services Agreement</div>
-        </div>
-      </div>
-      <div class="doc-actions">
-        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-      </div>
-    </div>
-    <div class="doc-body">
-      <div class="doc-content">
-        <p style="margin-bottom:14px;font-size:.78rem;color:var(--fg-dim)">Version 1.0 &middot; Effective June 2026</p>
-
-        <div class="section-num">01 &mdash; Parties &amp; roles</div>
-        <h2>Parties &amp; Roles</h2>
-        <table>
-          <thead><tr><th>Role</th><th>Description</th></tr></thead>
-          <tbody>
-            <tr><td>Data Controller</td><td>Client &mdash; determines the purposes and means of processing personal data collected on their web infrastructure</td></tr>
-            <tr><td>Data Processor</td><td>Your Local Tech Guy, operated by Caleb de Palm, Oranjestad, Aruba &mdash; processes data on behalf of and under the instruction of the Controller</td></tr>
-            <tr><td>Subject Matter</td><td>Processing of Threat Data (including IP addresses and associated metadata) collected via Honeypot mechanisms deployed on Controller web infrastructure</td></tr>
-            <tr><td>Duration</td><td>For the term of MSA Addendum A, plus the retention period defined in Article 06</td></tr>
-          </tbody>
-        </table>
-
-        <div class="section-num">02 &mdash; Definitions</div>
-        <h2>Definitions</h2>
-        <p>Terms defined in MSA Addendum A carry the same meaning in this Agreement. Additionally:</p>
-        <ul>
-          <li><strong>Personal Data</strong> &mdash; any information relating to an identified or identifiable natural person, including IP addresses to the extent they constitute personal data under applicable law.</li>
-          <li><strong>Processing</strong> &mdash; any operation performed on Personal Data, including collection, recording, storage, use, disclosure, or deletion.</li>
-          <li><strong>Sub-processor</strong> &mdash; any third party engaged by YLTG to process Personal Data on behalf of the Client.</li>
-          <li><strong>Applicable Law</strong> &mdash; the Personal Data Protection Ordinance of Aruba (Landsverordening bescherming persoonsgegevens), and where applicable, the GDPR and any successor legislation.</li>
-        </ul>
-
-        <div class="section-num">03 &mdash; Instructions for processing</div>
-        <h2>Instructions for Processing</h2>
-        <p>YLTG will process Personal Data only on documented instructions from the Client, as set out in this Agreement and MSA Addendum A, and will not process Personal Data for any other purpose without the Client's prior written consent.</p>
-        <table>
-          <thead><tr><th>Aspect</th><th>Detail</th></tr></thead>
-          <tbody>
-            <tr><td>Purpose</td><td>Detection and logging of malicious automated access attempts on Client web infrastructure; enrichment of shared threat intelligence lists</td></tr>
-            <tr><td>Type of Data</td><td>IP addresses, HTTP request metadata (headers, user agents, request paths, timestamps), submitted honeypot form values</td></tr>
-            <tr><td>Data Subjects</td><td>Automated systems, bots, and threat actors accessing Client web infrastructure (not legitimate human users)</td></tr>
-            <tr><td>Legal Basis</td><td>Legitimate interest (security monitoring of own infrastructure); Controller's authorization under Addendum A</td></tr>
-          </tbody>
-        </table>
-        <p>If YLTG considers that any instruction from the Client infringes Applicable Law, YLTG will immediately notify the Client and may suspend processing of the relevant instruction until a lawful alternative is provided.</p>
-
-        <div class="section-num">04 &mdash; Confidentiality</div>
-        <h2>Confidentiality</h2>
-        <p>YLTG ensures that persons authorized to process Personal Data under this Agreement are bound by appropriate confidentiality obligations. YLTG will not disclose Threat Data to any third party except:</p>
-        <ul>
-          <li>As required by Applicable Law or a binding order of a competent authority (with advance notice to the Client where legally permitted)</li>
-          <li>To sub-processors authorized under Article 07 of this Agreement</li>
-          <li>In anonymized, aggregated form as part of the Threat Intelligence Network described in MSA Addendum A</li>
-        </ul>
-
-        <div class="section-num">05 &mdash; Security measures</div>
-        <h2>Security Measures</h2>
-        <p>YLTG will implement and maintain appropriate technical and organizational security measures to protect Personal Data against unauthorized access, disclosure, alteration, or destruction.</p>
-        <h3>Technical Measures</h3>
-        <ul>
-          <li>Encryption of Threat Data at rest and in transit (TLS 1.2 minimum)</li>
-          <li>Access controls limiting Threat Data access to authorized YLTG personnel only</li>
-          <li>Centralized logging and audit trails for all access to Threat Data systems</li>
-          <li>Regular security reviews of Honeypot infrastructure</li>
-        </ul>
-        <h3>Organizational Measures</h3>
-        <ul>
-          <li>Defined data handling procedures for Threat Data</li>
-          <li>Incident response procedure for unauthorized access to Threat Data</li>
-          <li>Retention and deletion schedules enforced as defined in Article 06</li>
-        </ul>
-
-        <div class="section-num">06 &mdash; Retention &amp; deletion</div>
-        <h2>Retention &amp; Deletion</h2>
-        <table>
-          <thead><tr><th>Category</th><th>Retention</th></tr></thead>
-          <tbody>
-            <tr><td>Standard retention</td><td>24 months from date of collection</td></tr>
-            <tr><td>Aggregated / anonymized data</td><td>May be retained indefinitely as part of threat intelligence lists, as individual records are not recoverable from aggregated data</td></tr>
-            <tr><td>On termination</td><td>All identifiable Personal Data deleted within 30 days of Addendum A termination</td></tr>
-            <tr><td>Legal hold</td><td>Retention extended only where required by applicable law or binding legal process</td></tr>
-          </tbody>
-        </table>
-        <p>On expiry of the retention period or termination of Addendum A, YLTG will securely delete all identifiable Personal Data and provide written confirmation of deletion to the Client within 14 days.</p>
-
-        <div class="section-num">07 &mdash; Sub-processors</div>
-        <h2>Sub-processors</h2>
-        <p>The Client provides general written authorization for YLTG to engage sub-processors for the purpose of providing the services under Addendum A. YLTG maintains an up-to-date list of sub-processors and will make it available to the Client on request.</p>
-        <table>
-          <thead><tr><th>Sub-processor</th><th>Function</th><th>Location</th></tr></thead>
-          <tbody>
-            <tr><td>Cloudflare, Inc.</td><td>Infrastructure, CDN, DDoS protection</td><td>USA (EU SCCs / adequacy decision applies)</td></tr>
-            <tr><td>Hetzner Online GmbH</td><td>Server hosting (if applicable)</td><td>Germany (GDPR compliant)</td></tr>
-            <tr><td>Vercel, Inc.</td><td>Frontend hosting (if applicable)</td><td>USA (EU SCCs apply)</td></tr>
-          </tbody>
-        </table>
-        <p>YLTG will notify the Client of any intended addition or replacement of sub-processors at least 14 days in advance. The Client may object on reasonable grounds within 7 days; if unresolved, either party may terminate Addendum A with 30 days notice. YLTG imposes data protection obligations on all sub-processors equivalent to those in this Agreement, by written contract.</p>
-
-        <div class="section-num">08 &mdash; Security incidents</div>
-        <h2>Security Incidents</h2>
-        <p>In the event of a security incident involving Personal Data processed under this Agreement, YLTG will notify the Client without undue delay and within 72 hours of becoming aware of the incident, including (to the extent known): the nature of the incident and categories of data affected, the approximate number of individuals and records affected, YLTG's incident point of contact, likely consequences, and measures taken or proposed to address it. YLTG will reasonably assist the Client in meeting any notification obligations to supervisory authorities or affected data subjects.</p>
-
-        <div class="section-num">09 &mdash; Data subject rights</div>
-        <h2>Data Subject Rights</h2>
-        <p>To the extent Threat Data constitutes Personal Data of identifiable individuals (noting that data subjects are primarily bots and automated systems, not typical data subjects), YLTG will promptly notify the Client of any data subject rights requests received, assist the Client in responding within applicable legal timeframes, and not respond to such requests directly without the Client's prior written authorization.</p>
-
-        <div class="section-num">10 &mdash; Audit rights</div>
-        <h2>Audit Rights</h2>
-        <p>The Client may, on no less than 14 days written notice, request an audit of YLTG's data processing activities under this Agreement, either through document review or by appointing an independent auditor at the Client's expense. Audits may not unreasonably interfere with YLTG's operations and will be conducted no more than once per calendar year unless a security incident warrants otherwise.</p>
-
-        <div class="section-num">11 &mdash; Governing law</div>
-        <h2>Governing Law</h2>
-        <p>This Agreement is governed by the laws of Aruba. Disputes arising under this Agreement are subject to the exclusive jurisdiction of the competent courts of Aruba. Where GDPR applies by virtue of the data subjects' location or the Client's operations, the parties agree to interpret this Agreement consistently with GDPR requirements.</p>
-
-        <div class="section-num">12 &mdash; Signatures</div>
-        <h2>Agreement &amp; Signatures</h2>
-        <p>By signing below, both parties confirm acceptance of this Data Processing Agreement as Addendum B to the Managed Services Agreement.</p>
-        <div class="sig-grid">
-          <div class="sig-block">
-            <div class="sig-label">Data Processor &mdash; Your Local Tech Guy</div>
-            <div class="sig-line"></div><div class="sig-line-label">Signature</div>
-            <div class="sig-line"></div><div class="sig-line-label">Full Name</div>
-            <div class="sig-line"></div><div class="sig-line-label">Date</div>
-          </div>
-          <div class="sig-block">
-            <div class="sig-label">Data Controller &mdash; Client</div>
-            <div class="sig-line"></div><div class="sig-line-label">Signature</div>
-            <div class="sig-line"></div><div class="sig-line-label">Full Name &amp; Title</div>
-            <div class="sig-line"></div><div class="sig-line-label">Date</div>
-          </div>
-        </div>
-        <p style="margin-top:14px;font-size:.78rem;color:var(--fg-dim)">The full printable version is available as a Word document from your project manager.</p>
-      </div>
-    </div>
-  </div>
-
-</div><!-- /doc-grid -->
-
-<!-- FOOTER -->
 <footer class="glass-flat">
   <div class="ft-in">
-    <div class="ft-left">
-      <a href="/verified.html" class="ft-badge" title="Scan or click to verify this build">
-        <img src="/verified-badge.png" alt="Verified build QR code" width="42" height="42" />
-        <div class="ft-badge-text"><strong>Verified Build</strong><span>Scan to confirm</span></div>
-      </a>
-      <div class="ft-brand">Your Local Tech Guy &middot; Oranjestad, Aruba</div>
-    </div>
+    <div class="ft-brand">Your Local Tech Guy &middot; Oranjestad, Aruba</div>
     <div class="ft-links">
       <a href="tel:+2975639903">(297) 563-9903</a>
       <a href="mailto:localtechguy.aua@gmail.com">localtechguy.aua@gmail.com</a>
-      <a href="/digital.html">Web &amp; Automation</a>
+      <a href="/hosting.html">Hosting</a>
       <a href="/privacy-policy.html">Privacy Policy</a>
       <a href="/terms-of-service.html">Terms of Service</a>
       <a href="/sla.html">SLA</a>
       <span style="color:var(--fg-dim)">&copy; <span id="year"></span></span>
-      <span style="color:var(--fg-dim)" title="Site build version">v2026.06.11</span>
     </div>
   </div>
 </footer>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-
-  /* DARK MODE */
-  (function(){ const s=localStorage.getItem('theme'); if(s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); })();
-  function toggleTheme(){ const d=document.documentElement.classList.toggle('dark'); localStorage.setItem('theme',d?'dark':'light'); }
-  (function(){ const toggle=document.getElementById('navToggle'), mobile=document.getElementById('navMobile'), iMenu=document.getElementById('iconMenu'), iClose=document.getElementById('iconClose'); toggle.addEventListener('click',()=>{ const open=mobile.classList.toggle('open'); toggle.setAttribute('aria-expanded',open); iMenu.style.display=open?'none':'block'; iClose.style.display=open?'block':'none'; }); document.querySelectorAll('.nav-mobile-link').forEach(l=>l.addEventListener('click',()=>{ mobile.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); iMenu.style.display='block'; iClose.style.display='none'; })); })();
-
-  /* PARTICLES */
-  (function(){const c=document.getElementById('particles'),n=window.innerWidth<600?14:28,syms=['{}','</>','01','10','//','#!','[ ]','&&','||','!=','>>','ssh','0x','git','npm','sys','if()','int','hex','eth0','>_','...',';','::'],cs=getComputedStyle(document.documentElement),cols=['--particle-1','--particle-2','--particle-3'].map(v=>cs.getPropertyValue(v).trim());for(let i=0;i<n;i++){const p=document.createElement('div');p.className='p';p.textContent=syms[Math.floor(Math.random()*syms.length)];const col=cols[Math.floor(Math.random()*cols.length)];const alpha=(Math.random()*.22+.06).toFixed(2);const sz=Math.floor(Math.random()*7+8);p.style.cssText=`left:${Math.random()*100}%;font-size:${sz}px;color:rgb(${col} / ${alpha});animation-duration:${Math.random()*22+14}s;animation-delay:-${Math.random()*28}s;`;c.appendChild(p);}})();
-
-  /* SCROLL REVEAL */
-  const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target);}});},{threshold:.07});
-  document.querySelectorAll('.sr').forEach(el=>io.observe(el));
-
-  /* ACCORDION */
-  function toggle(id) {
-    const card = document.getElementById(id);
-    card.classList.toggle('open');
-  }
-
-  /* OPEN ON HASH */
-  const hash = window.location.hash.replace('#','');
-  if (hash) {
-    const target = document.getElementById('card-' + hash);
-    if (target) {
-      target.classList.add('open');
-      setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
-    }
-  }
+  function toggleTheme(){const h=document.documentElement;const d=h.classList.toggle('dark');localStorage.setItem('theme',d?'dark':'light');}
+  const t=localStorage.getItem('theme');if(t==='dark')document.documentElement.classList.add('dark');
+  const bg=document.getElementById('bg');
+  window.addEventListener('scroll',()=>{bg.style.transform=`scale(1.08) translateY(${window.scrollY*0.18}px)`;},{passive:true});
+  const obs=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting){i.target.classList.add('v');obs.unobserve(i.target);}}),{threshold:.08});
+  document.querySelectorAll('.sr').forEach(el=>obs.observe(el));
 </script>
 <script src="https://api.yourlocaltechguyaua.com/api/traffic/tracker.js?id=290b1a73-a3f8-4952-986f-5ab893bde0e6"></script>
 </body>

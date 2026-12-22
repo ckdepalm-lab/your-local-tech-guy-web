@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy | Your Local Tech Guy — Oranjestad, Aruba</title>
-  <meta name="description" content="Privacy Policy for Your Local Tech Guy. We only collect contact info needed to schedule repairs. No client business data is stored or retained." />
+  <title>Privacy Policy | Your Local Tech Guy</title>
+  <meta name="description" content="Privacy policy of Your Local Tech Guy, web hosting and software development in Aruba." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://yourlocaltechguyaua.com/privacy-policy.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,8 +44,8 @@
     .bg-wrap { position: fixed; inset: 0; z-index: -2; background: #020910; }
     .bg-overlay { position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 0%, rgba(2,6,14,0.22) 100%); }
 
-    .glass { background: var(--glass); -webkit-backdrop-filter: blur(36px) saturate(200%) brightness(1.00); backdrop-filter: blur(36px) saturate(200%) brightness(1.00); border-radius: var(--r); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-top), inset 0 -1px 0 rgba(0,0,0,.12), 0 20px 80px var(--glass-shadow), 0 1px 0 rgba(255,255,255,.04); transition: background .5s, border-color .5s, box-shadow .5s; }
-    .glass-flat { background: var(--glass); -webkit-backdrop-filter: blur(36px) saturate(200%); backdrop-filter: blur(36px) saturate(200%); border-top: 1px solid var(--glass-border); border-bottom: 1px solid rgba(255,255,255,.06); transition: background .5s, border-color .5s; }
+    .glass { background: var(--glass); -webkit-backdrop-filter: blur(36px) saturate(200%) brightness(1.00); backdrop-filter: blur(36px) saturate(200%) brightness(1.00); border-radius: var(--r); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-top), inset 0 -1px 0 rgba(0,0,0,.12), 0 20px 80px var(--glass-shadow), 0 1px 0 rgba(255,255,255,.04); }
+    .glass-flat { background: var(--glass); -webkit-backdrop-filter: blur(36px) saturate(200%); backdrop-filter: blur(36px) saturate(200%); border-top: 1px solid var(--glass-border); border-bottom: 1px solid rgba(255,255,255,.06); }
 
     nav { position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 200; width: min(1020px, calc(100% - 3rem)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .55rem 1rem; background: rgba(255,255,255,.08); -webkit-backdrop-filter: blur(36px) saturate(180%); backdrop-filter: blur(36px) saturate(180%); border-radius: 50px; border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-top), 0 8px 32px rgba(0,0,0,.25); }
     .nlogo img { height: 40px; width: auto; border-radius: 8px; display: block; }
@@ -93,9 +93,15 @@
     .section ul li strong { color: var(--fg); font-weight: 600; }
     .section a { color: var(--accent); transition: opacity .2s; }
     .section a:hover { opacity: .75; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: .75rem; }
+    @media(max-width:560px){ .two-col { grid-template-columns: 1fr; } }
+    .mini-card { background: rgba(255,255,255,.04); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1rem 1.25rem; }
+    .mini-card-label { font-size: .6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+    .mini-card ul { padding-left: 1rem; margin: 0; }
+    .mini-card ul li { font-size: .8rem; color: var(--fg-muted); line-height: 1.65; font-weight: 300; }
     .highlight { background: rgba(126,212,68,.05); border: 1px solid rgba(126,212,68,.15); border-radius: 12px; padding: 1rem 1.25rem; margin-top: .5rem; font-size: .84rem; color: var(--fg-muted); font-weight: 300; line-height: 1.75; }
     .highlight strong { color: var(--accent); font-weight: 600; }
-    .divider { height: 1px; background: var(--glass-border); margin: .25rem 0; }
+    .warn { background: rgba(220,80,80,.05); border: 1px solid rgba(220,80,80,.18); border-radius: 12px; padding: 1rem 1.25rem; margin-top: .5rem; font-size: .84rem; color: rgba(255,255,255,.5); font-weight: 300; line-height: 1.75; }
 
     footer { position: relative; z-index: 1; padding: 2.5rem 2rem; }
     .ft-in { max-width: 760px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
@@ -113,12 +119,10 @@
 <nav>
   <a href="/" class="nlogo"><img src="logo.png" alt="Your Local Tech Guy" /></a>
   <div class="nl">
-    <a href="/#services">Services</a>
-    <a href="/#pricing">Pricing</a>
-    <a href="/#faq">FAQ</a>
+    <a href="/">Home</a>
+    <a href="/hosting.html">Hosting</a>
+    <a href="/software.html">Software</a>
     <a href="/#contact">Contact</a>
-    <a href="/digital.html">Web &amp; Auto</a>
-    <a href="/story.html">Our Story</a>
     <a href="/legal.html">Legal</a>
   </div>
   <div class="nav-right">
@@ -126,7 +130,6 @@
       <svg class="icon-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       <svg class="icon-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
     </button>
-    <a href="/#booking" class="ncta">Book a Service</a>
   </div>
 </nav>
 
@@ -138,118 +141,66 @@
     </a>
     <div class="hero-label">Legal</div>
     <h1>Privacy Policy</h1>
-    <p class="hero-sub">We keep this simple — because it actually is simple. We don't store or sell your data.</p>
-    <p class="hero-meta">Your Local Tech Guy &middot; Last updated June 2026</p>
+    <p class="hero-sub">What we collect, why, and what you can ask us to do with it.</p>
+    <p class="hero-meta">Your Local Tech Guy &middot; Last updated December 2026</p>
   </div>
 </section>
 
 <div class="content">
   <div class="w">
-
     <div class="section glass sr d1">
-      <div class="sec-label">01 — Who we are</div>
-      <h2>About Us</h2>
-      <p>Your Local Tech Guy is a computer repair and tech services business based in Oranjestad, Aruba.</p>
-      <p><strong style="color:var(--fg)">Contact:</strong><br>
-        Phone: <a href="tel:+2975639903">(297) 563-9903</a><br>
-        Email: <a href="mailto:localtechguy.aua@gmail.com">localtechguy.aua@gmail.com</a>
-      </p>
+      <div class="sec-label">01 — About</div>
+      <h2>Who we are</h2>
+      <p>Your Local Tech Guy, a web hosting and software development business in Oranjestad, Aruba. Phone <a href="tel:+2975639903">(297) 563-9903</a>, email <a href="mailto:localtechguy.aua@gmail.com">localtechguy.aua@gmail.com</a>.</p>
     </div>
-
     <div class="section glass sr d2">
-      <div class="sec-label">02 — What we collect</div>
-      <h2>Data We Collect &amp; Why</h2>
-      <p>We collect only what is needed to book and complete a repair or service:</p>
-      <ul>
-        <li><strong>Name, phone number, email address</strong> — to confirm and communicate about your appointment</li>
-        <li><strong>Service type, device type, and issue description</strong> — to prepare for the repair and provide accurate pricing</li>
-        <li><strong>Appointment date and time</strong> — to schedule the service</li>
-      </ul>
-      <p>This information is submitted voluntarily through our booking wizard or contact form and is used only to fulfill your service request. We do not collect this information automatically or without your knowledge.</p>
-      <div class="highlight">
-        <strong>We do not collect:</strong> payment card numbers (we accept cash and bank transfer only), passwords, client business data, your customers' data, sensitive personal information, or any data beyond what is listed above.
-      </div>
+      <div class="sec-label">02 — Enquiries and clients</div>
+      <h2>What you give us</h2>
+      <p>When you contact us or become a client: your name, contact details, business details, what you ask for, and invoicing records. We use them to reply, provide the service and bill you. We do not sell them.</p>
     </div>
-
     <div class="section glass sr d1">
-      <div class="sec-label">03 — How we use your data</div>
-      <h2>Purpose of Processing</h2>
-      <p>Your contact details are used exclusively to:</p>
-      <ul>
-        <li>Confirm and manage your appointment</li>
-        <li>Contact you about the status of your repair</li>
-        <li>Send your invoice</li>
-      </ul>
-      <p>We do not use your information for marketing, profiling, or any purpose beyond fulfilling the service you requested. We will not sell, rent, or share your personal information with third parties for their own purposes.</p>
+      <div class="sec-label">03 — Website visits</div>
+      <h2>Visit statistics</h2>
+      <p>This website uses our own visit counter. It records the page viewed, the referring page, the type of device, the time, and a scrambled identifier made from your IP address that changes daily. It sets no cookies. Your browser stores your light or dark theme choice.</p>
     </div>
-
     <div class="section glass sr d2">
-      <div class="sec-label">04 — Data retention</div>
-      <h2>How Long We Keep It</h2>
-      <p>Booking and contact details are kept for the duration of the service engagement and for a reasonable period afterward for invoice and warranty purposes (typically no longer than 12 months).</p>
-      <p>You may request deletion of your data at any time by emailing <a href="mailto:localtechguy.aua@gmail.com">localtechguy.aua@gmail.com</a>. We will action deletion requests within 14 days.</p>
+      <div class="sec-label">04 — Hosting</div>
+      <h2>Data on sites we host</h2>
+      <p>Hosting your website means we store its files and data, including backups, and may access them to run, protect and support it. For data about your own customers, you are the data controller and we act on your instructions. Server logs, which include IP addresses, are used for security and troubleshooting.</p>
     </div>
-
     <div class="section glass sr d1">
-      <div class="sec-label">05 — When we access client systems</div>
-      <h2>Setup &amp; Troubleshooting Access</h2>
-      <p>For web design, automation, or setup clients: during the course of building or configuring your systems, we may temporarily access your accounts, files, or platforms. This access is:</p>
-      <ul>
-        <li><strong>Temporary</strong> — only for the duration of the active work session</li>
-        <li><strong>Purpose-limited</strong> — only to complete the agreed task</li>
-        <li><strong>Non-retentive</strong> — no copies of your business data, customer data, or files are stored on our systems after work is complete</li>
-      </ul>
-      <p>You remain in control of your accounts and credentials at all times. We recommend revoking any temporary access we were granted once the project is completed.</p>
+      <div class="sec-label">05 — Retention</div>
+      <h2>How long we keep it</h2>
+      <p>Client website data is deleted within 30 days after hosting ends. Invoicing records are kept as long as the law requires. Details from past repair bookings are kept no longer than 12 months, unless needed for invoicing.</p>
     </div>
-
     <div class="section glass sr d2">
-      <div class="sec-label">06 — Third-party services</div>
-      <h2>Infrastructure &amp; Hosting</h2>
-      <p>This website and our booking system rely on the following third-party services. Each provider's own privacy policy governs how they handle data:</p>
-      <ul>
-        <li><strong>GitHub Pages</strong> — hosts this website. GitHub may log IP addresses and standard web server data per their privacy policy.</li>
-        <li><strong>Cloudflare</strong> — handles data in transit between your browser and our booking system. Cloudflare may process IP and request metadata per their privacy policy.</li>
-        <li><strong>Google Fonts</strong> — serves website fonts. Google may log font requests per their privacy policy.</li>
-        <li><strong>Trustpilot</strong> — powers the review widget. Trustpilot may set cookies per their privacy policy.</li>
-      </ul>
-      <p>We do not place our own tracking cookies on this website. We do not use analytics platforms (e.g. Google Analytics).</p>
+      <div class="sec-label">06 — Third parties</div>
+      <h2>Services involved</h2>
+      <ul><li><strong>GitHub Pages</strong> hosts this website</li><li><strong>Cloudflare</strong> carries traffic to our systems</li><li><strong>Google Fonts</strong> serves the fonts</li></ul><p>Each may log technical data such as IP addresses under its own policy.</p>
     </div>
-
     <div class="section glass sr d1">
       <div class="sec-label">07 — Your rights</div>
-      <h2>Your Data Rights</h2>
-      <p>You have the right to:</p>
-      <ul>
-        <li><strong>Access</strong> — request a copy of the personal data we hold about you</li>
-        <li><strong>Correction</strong> — ask us to correct inaccurate information</li>
-        <li><strong>Deletion</strong> — request that we delete your personal data</li>
-        <li><strong>Withdrawal of consent</strong> — stop us from processing your data (this may mean we can no longer provide the service)</li>
-      </ul>
-      <p>To exercise any of these rights, email <a href="mailto:localtechguy.aua@gmail.com">localtechguy.aua@gmail.com</a> with your request. We will respond within 14 days.</p>
+      <h2>What you can ask</h2>
+      <p>You can ask to see, correct or delete your personal data, or withdraw consent. Email <a href="mailto:localtechguy.aua@gmail.com">localtechguy.aua@gmail.com</a> and we respond within 14 days.</p>
     </div>
-
     <div class="section glass sr d2">
       <div class="sec-label">08 — Changes</div>
-      <h2>Updates to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time. When we do, we will update the "last updated" date at the top of this page. Continued use of our services after a change constitutes acceptance of the updated policy.</p>
-      <p>For questions about this policy, contact <a href="mailto:localtechguy.aua@gmail.com">localtechguy.aua@gmail.com</a>.</p>
+      <h2>Updates</h2>
+      <p>When we change this policy we update the date at the top.</p>
     </div>
-
   </div>
 </div>
-
 <footer class="glass-flat">
   <div class="ft-in">
     <div class="ft-brand">Your Local Tech Guy &middot; Oranjestad, Aruba</div>
     <div class="ft-links">
       <a href="tel:+2975639903">(297) 563-9903</a>
       <a href="mailto:localtechguy.aua@gmail.com">localtechguy.aua@gmail.com</a>
-      <a href="/digital.html">Web &amp; Automation</a>
+      <a href="/hosting.html">Hosting</a>
       <a href="/privacy-policy.html">Privacy Policy</a>
       <a href="/terms-of-service.html">Terms of Service</a>
       <a href="/sla.html">SLA</a>
       <span style="color:var(--fg-dim)">&copy; <span id="year"></span></span>
-      <span style="color:var(--fg-dim)" title="Site build version">v2026.06.11</span>
     </div>
   </div>
 </footer>

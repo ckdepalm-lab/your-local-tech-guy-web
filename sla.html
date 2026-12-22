@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Service Level Agreement | Your Local Tech Guy — Oranjestad, Aruba</title>
-  <meta name="description" content="SLA for Your Local Tech Guy maintenance retainer clients. Uptime monitoring, response times, security monitoring scope, and exclusions." />
+  <title>Service Level Agreement | Your Local Tech Guy</title>
+  <meta name="description" content="How Your Local Tech Guy supports hosting clients in Aruba." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://yourlocaltechguyaua.com/sla.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -93,28 +93,15 @@
     .section ul li strong { color: var(--fg); font-weight: 600; }
     .section a { color: var(--accent); transition: opacity .2s; }
     .section a:hover { opacity: .75; }
-
-    .response-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .75rem; }
-    @media(max-width:520px){ .response-grid { grid-template-columns: 1fr; } }
-    .response-card { background: rgba(255,255,255,.04); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1.1rem 1.25rem; }
-    .response-card.critical { border-color: rgba(220,80,80,.3); background: rgba(220,80,80,.04); }
-    .response-card.critical .rc-badge { color: rgba(255,100,100,.9); }
-    .rc-badge { font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .4rem; }
-    .rc-time { font-family: var(--font-d); font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: .3rem; }
-    .rc-desc { font-size: .78rem; color: var(--fg-muted); font-weight: 300; line-height: 1.6; }
-    .rc-note { font-size: .7rem; color: var(--fg-dim); margin-top: .4rem; }
-
-    .monitor-list { display: flex; flex-direction: column; gap: .5rem; margin-top: .75rem; }
-    .monitor-item { display: flex; align-items: center; gap: .75rem; background: rgba(255,255,255,.04); border: 1px solid var(--glass-border); border-radius: 10px; padding: .8rem 1rem; }
-    .monitor-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; box-shadow: 0 0 8px rgba(126,212,68,.5); }
-    .monitor-text { font-size: .84rem; color: var(--fg-muted); font-weight: 300; }
-    .monitor-text strong { color: var(--fg); font-weight: 600; }
-
-    .contact-card { display: flex; flex-direction: column; gap: .75rem; margin-top: .75rem; }
-    .contact-row { display: flex; align-items: center; gap: .875rem; padding: .9rem 1.1rem; background: rgba(255,255,255,.04); border: 1px solid var(--glass-border); border-radius: 12px; }
-    .contact-row svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
-    .contact-row-label { font-size: .6rem; font-weight: 700; color: var(--fg-dim); letter-spacing: .12em; text-transform: uppercase; margin-bottom: .1rem; }
-    .contact-row-value { font-size: .84rem; font-weight: 400; color: var(--fg); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: .75rem; }
+    @media(max-width:560px){ .two-col { grid-template-columns: 1fr; } }
+    .mini-card { background: rgba(255,255,255,.04); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1rem 1.25rem; }
+    .mini-card-label { font-size: .6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+    .mini-card ul { padding-left: 1rem; margin: 0; }
+    .mini-card ul li { font-size: .8rem; color: var(--fg-muted); line-height: 1.65; font-weight: 300; }
+    .highlight { background: rgba(126,212,68,.05); border: 1px solid rgba(126,212,68,.15); border-radius: 12px; padding: 1rem 1.25rem; margin-top: .5rem; font-size: .84rem; color: var(--fg-muted); font-weight: 300; line-height: 1.75; }
+    .highlight strong { color: var(--accent); font-weight: 600; }
+    .warn { background: rgba(220,80,80,.05); border: 1px solid rgba(220,80,80,.18); border-radius: 12px; padding: 1rem 1.25rem; margin-top: .5rem; font-size: .84rem; color: rgba(255,255,255,.5); font-weight: 300; line-height: 1.75; }
 
     footer { position: relative; z-index: 1; padding: 2.5rem 2rem; }
     .ft-in { max-width: 760px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
@@ -132,12 +119,10 @@
 <nav>
   <a href="/" class="nlogo"><img src="logo.png" alt="Your Local Tech Guy" /></a>
   <div class="nl">
-    <a href="/#services">Services</a>
-    <a href="/#pricing">Pricing</a>
-    <a href="/#faq">FAQ</a>
+    <a href="/">Home</a>
+    <a href="/hosting.html">Hosting</a>
+    <a href="/software.html">Software</a>
     <a href="/#contact">Contact</a>
-    <a href="/digital.html">Web &amp; Auto</a>
-    <a href="/story.html">Our Story</a>
     <a href="/legal.html">Legal</a>
   </div>
   <div class="nav-right">
@@ -145,7 +130,6 @@
       <svg class="icon-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       <svg class="icon-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
     </button>
-    <a href="/#booking" class="ncta">Book a Service</a>
   </div>
 </nav>
 
@@ -157,160 +141,56 @@
     </a>
     <div class="hero-label">Legal</div>
     <h1>Service Level Agreement</h1>
-    <p class="hero-sub">Response commitments, what we monitor, and what falls inside or outside the retainer.</p>
-    <p class="hero-meta">Your Local Tech Guy &middot; Applies to active maintenance retainer clients &middot; June 2026</p>
+    <p class="hero-sub">What we look after for hosting clients, and how quickly we respond.</p>
+    <p class="hero-meta">Your Local Tech Guy &middot; Last updated December 2026</p>
   </div>
 </section>
 
 <div class="content">
   <div class="w">
-
     <div class="section glass sr d1">
       <div class="sec-label">01 — Scope</div>
-      <h2>Who This Applies To</h2>
-      <p>This SLA applies to clients with an active monthly maintenance retainer. It defines the standards you can expect from us and clarifies what is and is not included in the retainer scope.</p>
-      <p>For one-off project clients, response times are handled on a best-effort basis as agreed during the project engagement.</p>
+      <h2>Who this applies to</h2>
+      <p>Clients with an active monthly hosting plan. Project work follows the timeline in its written scope.</p>
     </div>
-
     <div class="section glass sr d2">
-      <div class="sec-label">02 — What we monitor</div>
-      <h2>Monitoring Coverage</h2>
-      <div class="monitor-list">
-        <div class="monitor-item">
-          <div class="monitor-dot"></div>
-          <div class="monitor-text"><strong>Website uptime</strong> — automated daily checks to confirm your site is reachable and returning a valid response</div>
-        </div>
-        <div class="monitor-item">
-          <div class="monitor-dot"></div>
-          <div class="monitor-text"><strong>SSL certificate</strong> — monitored for validity and expiry; we alert and action renewal before expiry</div>
-        </div>
-        <div class="monitor-item">
-          <div class="monitor-dot"></div>
-          <div class="monitor-text"><strong>Security vulnerabilities</strong> — CMS and plugin versions checked against known CVE databases monthly</div>
-        </div>
-        <div class="monitor-item">
-          <div class="monitor-dot"></div>
-          <div class="monitor-text"><strong>Core Web Vitals</strong> — monthly page speed and performance review flagging significant regressions</div>
-        </div>
-        <div class="monitor-item">
-          <div class="monitor-dot"></div>
-          <div class="monitor-text"><strong>Security scan</strong> — monthly automated scan for malware, suspicious files, and misconfigurations</div>
-        </div>
-      </div>
-      <p style="margin-top:1rem">We target <strong style="color:var(--fg)">99.5% uptime</strong> per calendar month for sites and platforms we host or manage, excluding scheduled maintenance windows and the third-party outages listed in section 05. If uptime falls below this target in a given month, we'll credit the affected days toward your next retainer invoice.</p>
+      <div class="sec-label">02 — Care</div>
+      <h2>What we look after</h2>
+      <ul><li>Whether your website is reachable</li><li>Your HTTPS certificate</li><li>Regular backups</li><li>Software updates for the site we host</li><li>A monthly summary of how your site did</li></ul>
     </div>
-
     <div class="section glass sr d1">
-      <div class="sec-label">03 — Response times</div>
-      <h2>When You Can Expect to Hear Back</h2>
-      <p>Business hours: <strong style="color:var(--fg)">Monday – Friday, 9:00 am – 5:00 pm AST</strong></p>
-      <div class="response-grid">
-        <div class="response-card critical">
-          <div class="rc-badge">Critical — Site down</div>
-          <div class="rc-time">4 hours</div>
-          <div class="rc-desc">Site is completely unreachable or returning 5xx errors across all pages</div>
-          <div class="rc-note">7 days a week for confirmed outages</div>
-        </div>
-        <div class="response-card critical">
-          <div class="rc-badge">Critical — Security breach</div>
-          <div class="rc-time">4 hours</div>
-          <div class="rc-desc">Active malware, unauthorized access, or confirmed data breach involving our work</div>
-          <div class="rc-note">7 days a week</div>
-        </div>
-        <div class="response-card">
-          <div class="rc-badge">High — Major function broken</div>
-          <div class="rc-time">24 hours</div>
-          <div class="rc-desc">Key functionality (booking, contact form, checkout) is broken or inaccessible</div>
-          <div class="rc-note">Business hours only</div>
-        </div>
-        <div class="response-card">
-          <div class="rc-badge">Standard — Minor issues</div>
-          <div class="rc-time">48 hours</div>
-          <div class="rc-desc">Visual bugs, minor errors, small content update requests, general questions</div>
-          <div class="rc-note">Business hours only</div>
-        </div>
-      </div>
-      <p style="margin-top:1rem">Response time means initial acknowledgment and triage, not necessarily resolution. Resolution time depends on the complexity of the issue.</p>
+      <div class="sec-label">03 — Response</div>
+      <h2>When you can expect to hear from us</h2>
+      <p>Business hours are Monday to Friday, 9:00 am to 5:00 pm AST. We acknowledge support requests <strong>within one business day</strong>, and deal with a website that is down before other requests.</p><p>This is a time to first reply, not to a fix. We do not offer round-the-clock support or an uptime percentage.</p>
     </div>
-
     <div class="section glass sr d2">
-      <div class="sec-label">04 — Security monitoring</div>
-      <h2>What Security Coverage Includes</h2>
-      <ul>
-        <li><strong>Monthly security scan</strong> — automated scan of your site and codebase for malware, suspicious scripts, and known attack signatures</li>
-        <li><strong>Vulnerability alerts</strong> — notification within 48 hours if a known CVE affects software we installed or manage for you</li>
-        <li><strong>Plugin / dependency updates</strong> — patches applied within 7 days of release for non-breaking updates; breaking updates discussed with you before applying</li>
-        <li><strong>SSL/TLS configuration</strong> — annual review to ensure your site is using current cipher suites and HSTS is properly configured</li>
-        <li><strong>Breach notification</strong> — if our access or managed systems are involved in an incident, we notify you within 24 hours</li>
-      </ul>
+      <div class="sec-label">04 — Exclusions</div>
+      <h2>What is not covered</h2>
+      <ul><li>Outages of power, internet or third-party services</li><li>Domain registration and renewal, unless we agreed to manage it</li><li>Problems caused by changes made by you or someone else</li><li>New features or content work, which are quoted separately</li><li>Events outside our reasonable control</li></ul>
     </div>
-
     <div class="section glass sr d1">
-      <div class="sec-label">05 — What's not covered</div>
-      <h2>Outside the SLA</h2>
-      <p>The following are outside our monitoring and response commitments under the retainer:</p>
-      <ul>
-        <li><strong>Your hosting platform outages</strong> — e.g. GitHub Pages, Netlify, Vercel going down. These are outside our control.</li>
-        <li><strong>Domain registrar issues</strong> — DNS propagation problems, expired domains, or issues with your registrar account.</li>
-        <li><strong>Third-party service failures</strong> — payment processors, social media platforms, email providers, CDNs we did not set up.</li>
-        <li><strong>Content beyond the monthly allowance</strong> — content updates exceeding 30 minutes per month are billed at our standard hourly rate.</li>
-        <li><strong>Issues caused by your changes</strong> — any breakage resulting from modifications made by you or another party to code or systems we manage.</li>
-        <li><strong>Your customers' data</strong> — we do not monitor, manage, or take responsibility for your end-users' personal data or how it is handled by your systems.</li>
-        <li><strong>Force majeure</strong> — outages caused by natural disasters, telecommunications failures, government action, or events outside our reasonable control.</li>
-      </ul>
+      <div class="sec-label">05 — Contact</div>
+      <h2>How to reach us</h2>
+      <p>Website down: call <a href="tel:+2975639903">(297) 563-9903</a>. Everything else: email <a href="mailto:localtechguy.aua@gmail.com">localtechguy.aua@gmail.com</a>.</p>
     </div>
-
     <div class="section glass sr d2">
-      <div class="sec-label">06 — Reporting &amp; contact</div>
-      <h2>How to Reach Us</h2>
-      <p>For all support requests, use the channels below. For critical issues (site down, security breach), calling is fastest.</p>
-      <div class="contact-card">
-        <div class="contact-row">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-          <div>
-            <div class="contact-row-label">Phone (fastest for critical issues)</div>
-            <div class="contact-row-value"><a href="tel:+2975639903" style="color:var(--fg)">(297) 563-9903</a></div>
-          </div>
-        </div>
-        <div class="contact-row">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          <div>
-            <div class="contact-row-label">Email (standard &amp; high priority)</div>
-            <div class="contact-row-value"><a href="mailto:localtechguy.aua@gmail.com" style="color:var(--fg)">localtechguy.aua@gmail.com</a></div>
-          </div>
-        </div>
-        <div class="contact-row">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <div>
-            <div class="contact-row-label">Business hours</div>
-            <div class="contact-row-value">Monday – Friday, 9:00 am – 5:00 pm AST</div>
-          </div>
-        </div>
-      </div>
+      <div class="sec-label">06 — Changes</div>
+      <h2>Updates to this agreement</h2>
+      <p>We tell hosting clients at least 14 days before a material change takes effect.</p>
     </div>
-
-    <div class="section glass sr d1">
-      <div class="sec-label">07 — SLA changes</div>
-      <h2>Updates to This Agreement</h2>
-      <p>We may update this SLA from time to time to reflect changes in our service offering. We will notify active retainer clients at least 14 days before any material changes take effect.</p>
-      <p>Continued use of the retainer after the effective date of a change constitutes acceptance of the updated SLA.</p>
-    </div>
-
   </div>
 </div>
-
 <footer class="glass-flat">
   <div class="ft-in">
     <div class="ft-brand">Your Local Tech Guy &middot; Oranjestad, Aruba</div>
     <div class="ft-links">
       <a href="tel:+2975639903">(297) 563-9903</a>
       <a href="mailto:localtechguy.aua@gmail.com">localtechguy.aua@gmail.com</a>
-      <a href="/digital.html">Web &amp; Automation</a>
+      <a href="/hosting.html">Hosting</a>
       <a href="/privacy-policy.html">Privacy Policy</a>
       <a href="/terms-of-service.html">Terms of Service</a>
       <a href="/sla.html">SLA</a>
       <span style="color:var(--fg-dim)">&copy; <span id="year"></span></span>
-      <span style="color:var(--fg-dim)" title="Site build version">v2026.06.11</span>
     </div>
   </div>
 </footer>
