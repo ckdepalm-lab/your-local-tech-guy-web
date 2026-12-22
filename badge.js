@@ -13,8 +13,18 @@
     return site.ok === true && age >= 0 && age <= MAX_AGE_DAYS && new Date(site.certExpires) > new Date();
   }
 
+  // OWASP level: all ten recorded as passed (or not applicable) within the last 180 days.
+  function owaspTested(site) {
+    var o = site.owasp;
+    if (!o || !Array.isArray(o.passed)) return false;
+    var age = (Date.now() - new Date(o.testedOn).getTime()) / 86400000;
+    for (var i = 1; i <= 10; i++) if (o.passed.indexOf('A' + (i < 10 ? '0' : '') + i) < 0) return false;
+    return age >= 0 && age <= 180;
+  }
+
   function draw(site, holder) {
     var good = current(site);
+    var owasp = good && owaspTested(site);
     var colour = good ? '#7ed444' : '#9aa39c';
     var link = document.createElement('a');
     link.href = new URL('monitored.html?site=' + encodeURIComponent(id), base).href;
@@ -26,8 +36,8 @@
       (good ? '<path d="m8.500 17 4.500 4.500 9-9.500" fill="none" stroke="#0b130d" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>'
             : '<path d="M9 17h12" stroke="#0b130d" stroke-width="3.500" stroke-linecap="round"/>') + '</svg><span></span>';
     var text = link.lastChild;
-    [[good ? 'Compliant with' : 'Not currently verified', 'font-size:11px;color:#b9c4bb'],
-     ['YLTG Web Baseline', 'font-size:14px;font-weight:700;color:#fff'],
+    [[owasp ? 'Tested against' : good ? 'Compliant with' : 'Not currently verified', 'font-size:11px;color:#b9c4bb'],
+     [owasp ? 'OWASP Top 10:2025' : 'YLTG Web Baseline', 'font-size:14px;font-weight:700;color:#fff'],
      ['Monitored by Your Local Tech Guy', 'font-size:10px;color:#b9c4bb']].forEach(function (line) {
       var row = document.createElement('span');
       row.textContent = line[0];

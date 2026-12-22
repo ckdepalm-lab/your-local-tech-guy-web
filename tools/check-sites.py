@@ -26,6 +26,7 @@ for key, site in sites.items():
     except Exception: pass
     result['ok'] = bool(result['online'] and result['certExpires'] and result['redirects'])
     result['checkedAt'] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+    if 'owasp' in site: result['owasp'] = site['owasp']     # recorded by hand after a real test
     sites[key] = result
     print(key, 'PASS' if result['ok'] else 'FAIL', result)
 FILE.write_text(json.dumps(sites, indent=2) + '\n', encoding='utf-8')

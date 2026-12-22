@@ -28,7 +28,7 @@
     <h1 id="name">Website check</h1>
     <div id="state">Loading…</div>
     <dl id="facts"></dl>
-    <p class="note">The YLTG Web Baseline is our own standard, checked by Your Local Tech Guy: the website is online, its HTTPS certificate is valid, and visitors are sent to HTTPS. This shows what was found on the date above. It is not an official or legal certification, and no check can guarantee that a website will never be attacked. Questions? Visit <a href="/">yourlocaltechguyaua.com</a>.</p>
+    <p class="note">The YLTG Web Baseline is our own standard, checked by Your Local Tech Guy: the website is online, its HTTPS certificate is valid, and visitors are sent to HTTPS. This shows what was found on the date above. Where an OWASP Top 10 test is shown, it was carried out by Your Local Tech Guy; OWASP does not certify or endorse websites. This is not an official or legal certification, and no check can guarantee that a website will never be attacked. Questions? Visit <a href="/">yourlocaltechguyaua.com</a>.</p>
   </div>
 </main>
 <script>
@@ -40,13 +40,21 @@
     if (!site) { $('state').textContent = 'This website is not on our list.'; return; }
     const age = (Date.now() - new Date(site.checkedAt)) / 86400000;
     const good = site.ok === true && age <= 35 && new Date(site.certExpires) > new Date();
+    const names = ['Broken Access Control', 'Security Misconfiguration', 'Software Supply Chain Failures', 'Cryptographic Failures',
+      'Injection', 'Insecure Design', 'Authentication Failures', 'Software or Data Integrity Failures',
+      'Security Logging and Alerting Failures', 'Mishandling of Exceptional Conditions'];
+    const o = site.owasp;
+    const testAge = o ? (Date.now() - new Date(o.testedOn)) / 86400000 : -1;
+    const owasp = good && testAge >= 0 && testAge <= 180 && names.every((n, i) => (o.passed || []).includes('A' + String(i + 1).padStart(2, '0')));
     $('name').textContent = site.domain;
-    $('state').textContent = good ? 'Compliant with the YLTG Web Baseline' : 'Not currently verified';
+    $('state').textContent = owasp ? 'Tested against the OWASP Top 10:2025' : good ? 'Compliant with the YLTG Web Baseline' : 'Not currently verified';
     $('state').className = good ? 'good' : '';
     [['Last checked', day(site.checkedAt)],
      ['Website online', site.online ? 'Yes' : 'No'],
      ['HTTPS certificate', site.certExpires && new Date(site.certExpires) > new Date() ? 'Valid' : 'Problem found'],
-     ['Visitors sent to HTTPS', site.redirects ? 'Yes' : 'No']].forEach(([k, v]) => {
+     ['Visitors sent to HTTPS', site.redirects ? 'Yes' : 'No'],
+     ['OWASP Top 10:2025 test', owasp ? 'Tested ' + day(o.testedOn) : 'No current test'],
+     ...(owasp ? names.map((n, i) => [n, 'Passed or not applicable']) : [])].forEach(([k, v]) => {
       const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
       dt.textContent = k; dd.textContent = v; row.append(dt, dd); $('facts').append(row);
     });
