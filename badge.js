@@ -1,4 +1,4 @@
-/* "Monitored by Your Local Tech Guy" badge.
+/* "YLTG Web Baseline" badge, by Your Local Tech Guy.
    On a client's site: <script src="https://yourlocaltechguyaua.com/badge.js" data-site="ID" async></script>
    It shows green only while the last check passed and is recent, and only on that client's own domain. */
 (function () {
@@ -26,8 +26,9 @@
       (good ? '<path d="m8.500 17 4.500 4.500 9-9.500" fill="none" stroke="#0b130d" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>'
             : '<path d="M9 17h12" stroke="#0b130d" stroke-width="3.500" stroke-linecap="round"/>') + '</svg><span></span>';
     var text = link.lastChild;
-    [[good ? 'Monitored by' : 'Not currently verified', 'font-size:11px;color:#b9c4bb'],
-     ['Your Local Tech Guy', 'font-size:14px;font-weight:700;color:#fff']].forEach(function (line) {
+    [[good ? 'Compliant with' : 'Not currently verified', 'font-size:11px;color:#b9c4bb'],
+     ['YLTG Web Baseline', 'font-size:14px;font-weight:700;color:#fff'],
+     ['Monitored by Your Local Tech Guy', 'font-size:10px;color:#b9c4bb']].forEach(function (line) {
       var row = document.createElement('span');
       row.textContent = line[0];
       row.setAttribute('style', 'display:block;' + line[1]);

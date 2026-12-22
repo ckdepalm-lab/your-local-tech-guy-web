@@ -28,7 +28,7 @@
     <h1 id="name">Website check</h1>
     <div id="state">Loading…</div>
     <dl id="facts"></dl>
-    <p class="note">This shows what was found on the date above. It is not a certification, and no check can guarantee that a website will never be attacked. Questions? Visit <a href="/">yourlocaltechguyaua.com</a>.</p>
+    <p class="note">The YLTG Web Baseline is our own standard, checked by Your Local Tech Guy: the website is online, its HTTPS certificate is valid, and visitors are sent to HTTPS. This shows what was found on the date above. It is not an official or legal certification, and no check can guarantee that a website will never be attacked. Questions? Visit <a href="/">yourlocaltechguyaua.com</a>.</p>
   </div>
 </main>
 <script>
@@ -41,7 +41,7 @@
     const age = (Date.now() - new Date(site.checkedAt)) / 86400000;
     const good = site.ok === true && age <= 35 && new Date(site.certExpires) > new Date();
     $('name').textContent = site.domain;
-    $('state').textContent = good ? 'Monitored by Your Local Tech Guy' : 'Not currently verified';
+    $('state').textContent = good ? 'Compliant with the YLTG Web Baseline' : 'Not currently verified';
     $('state').className = good ? 'good' : '';
     [['Last checked', day(site.checkedAt)],
      ['Website online', site.online ? 'Yes' : 'No'],
