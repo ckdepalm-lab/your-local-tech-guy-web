@@ -44,6 +44,23 @@
       row.setAttribute('style', 'display:block;' + line[1]);
       text.appendChild(row);
     });
+    // data-style="quiet": no box, small, takes the page's own text colour until you hover.
+    if (script.getAttribute('data-style') === 'quiet') {
+      link.style.cssText += ';background:none;border:0;padding:0;gap:7px;color:inherit;opacity:.55';
+      var shield = link.firstChild;
+      shield.setAttribute('width', '18');
+      shield.setAttribute('height', '20');
+      shield.firstChild.setAttribute('fill', 'currentColor');
+      if (shield.lastChild !== shield.firstChild) shield.lastChild.style.stroke = '#7ed444';
+      Array.prototype.forEach.call(text.children, function (row, i) {
+        row.style.color = 'inherit';
+        row.style.fontSize = i === 1 ? '11px' : '9px';
+        if (i === 2) row.style.display = 'none';         // the check page says who monitors it
+      });
+      link.title = 'Monitored by Your Local Tech Guy';
+      link.onmouseenter = function () { link.style.opacity = '1'; };
+      link.onmouseleave = function () { link.style.opacity = '.55'; };
+    }
     holder.appendChild(link);
   }
 
