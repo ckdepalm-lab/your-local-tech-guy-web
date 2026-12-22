@@ -330,6 +330,35 @@
     .ft-links a { font-size: .74rem; color: var(--fg-dim); transition: color .2s; }
     .ft-links a:hover { color: var(--fg); }
   </style>
+  <style>
+    .dk-hero { position: relative; z-index: 1; text-align: center; padding: 9rem 1.5rem 3rem; }
+    .dk-icon { width: 112px; height: 112px; border-radius: 26px; margin: 0 auto 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,.45); animation: float 4.5s ease-in-out infinite; }
+    .dk-hero h1, .dk-title { font-family: var(--font-d); font-size: clamp(2.4rem, 7vw, 4.2rem); letter-spacing: -.03em; line-height: 1.05; margin-bottom: 1rem; }
+    .dk-hero p { color: var(--fg-muted); max-width: 440px; margin: 0 auto 1.75rem; line-height: 1.7; }
+    .dk-phone { width: min(280px, 72vw); aspect-ratio: 1 / 2; border-radius: 40px; padding: 9px; background: #141414; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 30px 80px rgba(0,0,0,.45); position: relative; flex-shrink: 0; }
+    .dk-screen { position: relative; width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: #f6f3ec; }
+    .dk-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .dk-fan { display: flex; justify-content: center; align-items: center; margin: 2rem auto; }
+    .dk-fan .dk-phone { width: min(230px, 40vw); transition: transform .4s; }
+    .dk-fan .dk-phone:nth-child(1) { transform: rotate(-9deg) translate(28px, 24px); }
+    .dk-fan .dk-phone:nth-child(2) { z-index: 2; }
+    .dk-fan .dk-phone:nth-child(3) { transform: rotate(9deg) translate(-28px, 24px); }
+    .dk-fan:hover .dk-phone:nth-child(1) { transform: rotate(-12deg) translate(4px, 24px); }
+    .dk-fan:hover .dk-phone:nth-child(3) { transform: rotate(12deg) translate(-4px, 24px); }
+    .dk-tour { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .dk-stick { position: sticky; top: 7rem; align-self: start; display: flex; justify-content: center; }
+    .dk-stick img { opacity: 0; transform: scale(1.04); transition: opacity .5s, transform .5s; }
+    .dk-stick img.on { opacity: 1; transform: none; }
+    .dk-step { min-height: 75vh; display: flex; flex-direction: column; justify-content: center; opacity: .3; transition: opacity .4s; }
+    .dk-step.on { opacity: 1; }
+    .dk-step small { color: var(--accent); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: .65rem; margin-bottom: .8rem; }
+    .dk-step h2 { font-family: var(--font-d); font-size: clamp(1.6rem, 3.5vw, 2.4rem); letter-spacing: -.02em; line-height: 1.15; margin-bottom: .8rem; }
+    .dk-step p { color: var(--fg-muted); line-height: 1.8; max-width: 380px; }
+    .dk-step .dk-phone { display: none; }
+    .dk-note { text-align: center; font-size: .75rem; color: var(--fg-dim); }
+    @media(max-width:760px){ .dk-tour { grid-template-columns: 1fr; } .dk-stick { display: none; } .dk-step { min-height: 0; opacity: 1; align-items: center; text-align: center; padding: 2.5rem 0; } .dk-step .dk-phone { display: block; margin-top: 1.5rem; } }
+    @media(prefers-reduced-motion: reduce){ .dk-icon { animation: none; } .dk-stick img, .dk-fan .dk-phone, .dk-step { transition: none; } }
+  </style>
 </head>
 <body>
 
@@ -376,18 +405,12 @@
   </div>
 </section>
 <section class="sec" id="showcase">
-  <div class="w">
-    <div class="sec-head sr">
-      <div class="sec-label">Our Work</div>
-      <h2>Dushi <em>Kitchen.</em></h2>
-      <p>Our own web app for cooking smart in Aruba: search a recipe, see what you need, and find where to buy it cheapest.</p>
-    </div>
-    <div class="svc-grid">
-      <article class="glass-card svc-card sr d1"><h3>Recipes</h3><p>More than 1,000 recipes, including Aruban favourites such as keshi yena and funchi.</p></article>
-      <article class="glass-card svc-card sr d2"><h3>Price Comparison</h3><p>See what a meal costs and where the groceries are cheapest.</p></article>
-      <article class="glass-card svc-card sr d3"><h3>Community Prices</h3><p>Shoppers add price tags and receipts, which update the comparisons for everyone.</p></article>
-    </div>
-    <p class="svc-note sr"><a href="https://dushi.yourlocaltechguyaua.com/" class="btn-p" target="_blank" rel="noopener">Try Dushi Kitchen</a></p>
+  <div class="w" style="text-align:center">
+    <img src="dushi/icon.png" alt="Dushi Kitchen logo" width="96" height="96" style="margin:0 auto 1.25rem;border-radius:22px" />
+    <div class="sec-head"><div class="sec-label">Our Work</div><h2>Dushi <em>Kitchen.</em></h2>
+      <p>Our own app for cooking smart in Aruba: find a recipe and see where the ingredients are cheapest.</p></div>
+    <div class="dk-fan"><div class="dk-phone"><div class="dk-screen"><img src="dushi/recipe.jpg" alt="Ingredient prices for a recipe" width="585" height="1170" /></div></div><div class="dk-phone"><div class="dk-screen"><img src="dushi/recipes.jpg" alt="Recipe list" width="585" height="1170" /></div></div><div class="dk-phone"><div class="dk-screen"><img src="dushi/groceries.jpg" alt="Grocery price comparison" width="585" height="1170" /></div></div></div>
+    <div class="hero-cta" style="margin-top:4rem"><a href="/dushi-kitchen.html" class="btn-p">Take the Tour</a><a href="https://dushi.yourlocaltechguyaua.com/" class="btn-g" target="_blank" rel="noopener">Open the App</a></div>
   </div>
 </section>
 <div id="build"></div><section class="sec">
