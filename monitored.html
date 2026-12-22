@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Website check | Your Local Tech Guy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, system-ui, sans-serif; background: #020910; color: #eef3ef; min-height: 100vh; padding: 40px 18px; }
+    main { max-width: 520px; margin: 0 auto; }
+    img { height: 56px; display: block; margin: 0 auto 28px; }
+    .card { border: 1px solid #24332a; border-radius: 18px; padding: 26px; background: #0b130d; }
+    h1 { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 1.5rem; margin-bottom: 6px; overflow-wrap: anywhere; }
+    #state { font-weight: 600; margin-bottom: 18px; color: #9aa39c; }
+    #state.good { color: #7ed444; }
+    dl div { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid #24332a; }
+    dt { color: #9aa39c; } dd { text-align: right; }
+    p.note { color: #9aa39c; font-size: .85rem; line-height: 1.6; margin-top: 20px; }
+    a { color: #7ed444; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="/"><img src="logo.png" alt="Your Local Tech Guy" /></a>
+  <div class="card">
+    <h1 id="name">Website check</h1>
+    <div id="state">Loading…</div>
+    <dl id="facts"></dl>
+    <p class="note">This shows what was found on the date above. It is not a certification, and no check can guarantee that a website will never be attacked. Questions? Visit <a href="/">yourlocaltechguyaua.com</a>.</p>
+  </div>
+</main>
+<script>
+  const id = new URLSearchParams(location.search).get('site');
+  const day = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const $ = i => document.getElementById(i);
+  fetch('badge-sites.json', { cache: 'no-cache' }).then(r => r.json()).then(sites => {
+    const site = Object.hasOwn(sites, id) && sites[id];
+    if (!site) { $('state').textContent = 'This website is not on our list.'; return; }
+    const age = (Date.now() - new Date(site.checkedAt)) / 86400000;
+    const good = site.ok === true && age <= 35 && new Date(site.certExpires) > new Date();
+    $('name').textContent = site.domain;
+    $('state').textContent = good ? 'Monitored by Your Local Tech Guy' : 'Not currently verified';
+    $('state').className = good ? 'good' : '';
+    [['Last checked', day(site.checkedAt)],
+     ['Website online', site.online ? 'Yes' : 'No'],
+     ['HTTPS certificate', site.certExpires ? 'Valid until ' + day(site.certExpires) : 'Problem found'],
+     ['Visitors sent to HTTPS', site.redirects ? 'Yes' : 'No']].forEach(([k, v]) => {
+      const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = k; dd.textContent = v; row.append(dt, dd); $('facts').append(row);
+    });
+  }).catch(() => { $('state').textContent = 'Could not load the check. Try again later.'; });
+</script>
+</body>
+</html>
